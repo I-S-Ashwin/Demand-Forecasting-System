@@ -1,0 +1,8 @@
+params,rank_test_score,Mean NWRMSLE,Fold variation,model
+{'ridge__alpha': 100.0},1,0.4645998177646378,0.029531490523112186,Ridge
+{'ridge__alpha': 10.0},2,0.4648868227957124,0.029719928211380794,Ridge
+{'ridge__alpha': 0.1},3,0.46492095031332586,0.029741281797868113,Ridge
+"{'n_estimators': 100, 'num_leaves': 15}",1,0.43963126257609336,0.023501977727254476,LightGBM
+"{'n_estimators': 100, 'num_leaves': 31}",2,0.4421898668665108,0.03115157827360429,LightGBM
+"{'n_estimators': 60, 'num_leaves': 15}",3,0.44253418809973105,0.01946901236069634,LightGBM
+"{'n_estimators': 60, 'num_leaves': 31}",4,0.44519888409452907,0.030844250289511398,LightGBM

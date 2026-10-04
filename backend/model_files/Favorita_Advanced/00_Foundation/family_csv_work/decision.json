@@ -1,0 +1,7 @@
+{
+  "choice": "Boosted trees",
+  "best_simple": "Weekday mean",
+  "goal": 0.1,
+  "metric": "NWRMSLE",
+  "holdout": "2017-07-31"
+}
