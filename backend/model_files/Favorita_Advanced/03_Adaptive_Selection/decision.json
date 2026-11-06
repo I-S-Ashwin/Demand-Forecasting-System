@@ -1,0 +1,15 @@
+{
+  "strategy": "Adaptive",
+  "global": "Boosted trees",
+  "by_pattern": {
+    "Erratic": "Boosted trees",
+    "Inactive": "Yesterday",
+    "Intermittent": "Boosted trees",
+    "Lumpy": "Boosted trees",
+    "One sale day": "Boosted trees",
+    "Smooth": "Boosted trees"
+  },
+  "min_pairs": 30,
+  "min_relative_gain": 0.01,
+  "trained_through": "2017-07-30"
+}

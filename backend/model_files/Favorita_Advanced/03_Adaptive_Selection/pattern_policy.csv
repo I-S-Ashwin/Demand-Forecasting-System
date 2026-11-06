@@ -1,0 +1,7 @@
+pattern,pairs,raw_winner,global,chosen,global_score,chosen_score,raw_gain_pct
+Erratic,252,Boosted trees,Boosted trees,Boosted trees,0.6521754151457622,0.6521754151457622,0.0
+Inactive,100,Yesterday,Boosted trees,Yesterday,0.12241384684909455,0.07400675104750035,39.54380737766371
+Intermittent,213,Boosted trees,Boosted trees,Boosted trees,0.43172973856144997,0.43172973856144997,0.0
+Lumpy,65,Boosted trees,Boosted trees,Boosted trees,0.549166853028294,0.549166853028294,0.0
+One sale day,14,Mean 28,Boosted trees,Boosted trees,0.20421881123082236,0.20421881123082236,6.73672591997303
+Smooth,1383,Boosted trees,Boosted trees,Boosted trees,0.3552916897175377,0.3552916897175377,0.0
