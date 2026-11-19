@@ -1,0 +1,14 @@
+{
+  "01_Data_Loading.ipynb": "ecb633d9a4aa0d54dc38880c1ec2fbcdd4f0d2f8da7ce699a58cab053dcf0c1f",
+  "02_Data_Cleaning.ipynb": "e5479a14f58d172f66177a3c66667d6d4b56ca27874fb159417000bf18f22d16",
+  "03_Exploratory_Data_Analysis.ipynb": "985fe530addd1cdc041b3db0e6a27861f175da9e7b875a7b7ab6ee826c78ae19",
+  "04_Baselines_and_Statistical_Models.ipynb": "e97e9d0e95d1d8fe257f11837f36b4d72e2c37d4a59505d071d740dc73673567",
+  "05_Feature_Engineering.ipynb": "b6ad8ebf454a244ab32e48b9c99f16b36c196f4e881a3d3bfb94ff4d40b48fd4",
+  "06_Model_Training_and_Tuning.ipynb": "38a182d585e3bc3783f60c13495a4970946ada83b18d7832080f5712d99c9c69",
+  "07_Evaluation_Explainability_and_Impact.ipynb": "add95b85554da33dd2b85824994c5d139d303be65ad04807430a1f07ac70a450",
+  "08_Demand_Classification.ipynb": "d9c4b68851f9f39628e000d6b094726bae3ce548e40562bd528515aeb24ad1ff",
+  "09_Final_Forecast_and_Demo.ipynb": "45cba2e1c43f7769d4754bc2bcfd840534712503afe9aabadb7ff66ab6e2af34",
+  "10_Adaptive_Model_Selection.ipynb": "e7e6452203b0a0c204aea84ebac2b08258423b76dfbb9275d497bd330a3d22b9",
+  "11_Inventory_Planning.ipynb": "d79555595a2238e194e779176d5be47208095e234654c4cca012c2493e56d49e",
+  "12_Favorita_World_App_Walkthrough.ipynb": "6b2e3ad6ed81881f3be7ae3ba0761cd1a35eadf045b231fa4bafa157e3a15397"
+}
