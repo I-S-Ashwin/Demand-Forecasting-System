@@ -1,0 +1,341 @@
+.artWindow {
+  display: block;
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 2.25;
+  isolation: isolate;
+  pointer-events: none;
+}
+.artWindow img {
+  position: absolute;
+  width: 200%;
+  height: 300%;
+  max-width: none;
+  transform-origin: center;
+  display: block;
+}
+.artWindow:after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, #0b2826, transparent 54%);
+}
+body:has(.lab) {
+  background:
+    radial-gradient(ellipse at 75% 0, #16433e, transparent 60%), #061816;
+}
+body .lab {
+  padding-top: 15px;
+}
+.lab .tabs {
+  margin-bottom: 16px;
+  padding: 6px;
+  background: #04161499;
+  border: 1px solid #ffffff1f;
+  border-radius: 16px;
+}
+.lab .tabs button {
+  border-radius: 11px;
+}
+.lab .tabs button.on,
+.panel .chips .on {
+  background: #ffbb68;
+  color: #14211c;
+}
+.lab .heading,
+.panelTitle,
+.loadMarket {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background: linear-gradient(110deg, #123831, #0b2826 55%);
+}
+.lab .heading {
+  padding: 22px 28px;
+  min-height: 136px;
+  border-radius: 20px;
+  border: 1px solid #ffc77340;
+  box-shadow: 0 12px 30px #0002;
+}
+.lab .heading h2,
+.panelTitle h2 {
+  margin: 8px 0 0;
+  letter-spacing: -0.045em;
+}
+.lab .heading button,
+.panel .close {
+  background: #021b19d9;
+  border: 1px solid #ffffff50;
+  backdrop-filter: blur(10px);
+}
+.lab .heading button:hover,
+.panel .close:hover {
+  background: #215849;
+}
+.lab .heading .artWindow,
+.panelTitle .artWindow,
+.loadMarket .artWindow {
+  position: absolute;
+  right: 0;
+  top: 50%;
+  translate: 0 -50%;
+  width: 53%;
+  min-width: 350px;
+  z-index: -1;
+}
+.lab .heading .artWindow:after {
+  background: linear-gradient(
+    90deg,
+    #0b2826,
+    transparent 35%,
+    transparent 70%,
+    #031815a8
+  );
+}
+.lab .guide {
+  margin: 0 0 14px;
+  justify-content: flex-start;
+}
+.guide .artWindow,
+.fw-split .artWindow {
+  width: 110px;
+  border-radius: 9px;
+  flex-shrink: 0;
+}
+.lab .guide button:first-of-type,
+.fw-split .artWindow {
+  margin-left: auto;
+}
+.lab section,
+.lab .stats > div,
+.training .fw-desk,
+.training .fw-coach,
+body .panel {
+  background: linear-gradient(135deg, #143731, #0a2322);
+  border: 1px solid #b0e5cb30;
+  box-shadow: 0 14px 40px #00110f33;
+}
+.lab .stats > div {
+  border-radius: 14px;
+  border-top: 2px solid #ffbf74ad;
+}
+.lab .stats strong {
+  color: #fff5de;
+}
+.lab .filters {
+  padding: 16px 18px;
+  background: #0b2423;
+  border-radius: 15px;
+  border: 1px solid #ffffff19;
+}
+.lab .filters select,
+.panel select,
+.panel input:not([type="checkbox"]) {
+  background: #051a19;
+  border-color: #c0ecda40;
+}
+body .veil {
+  background: #021211bd;
+  backdrop-filter: blur(12px);
+}
+body .panel {
+  padding: 26px;
+  max-width: 100%;
+  min-width: 0;
+}
+.panelTitle {
+  margin: -26px -26px 22px;
+  padding: 32px 26px;
+  min-height: 142px;
+  border-bottom: 1px solid #ffc16c55;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+.panelTitle .artWindow {
+  min-width: 315px;
+}
+.panelTitle .artWindow:after {
+  background: linear-gradient(90deg, #0b2826, #0b2826bf 19%, transparent 65%);
+}
+.panelTitle h2,
+.panelTitle small {
+  text-shadow:
+    0 2px 12px #031614,
+    0 1px 4px #000;
+}
+.panel .close {
+  z-index: 2;
+  padding: 9px;
+}
+.panel .badge {
+  padding: 16px 8px;
+}
+.panel .badge > svg {
+  color: var(--gold);
+}
+.panel .scene.preview {
+  border: 1px solid #ffbf7559;
+  background: radial-gradient(ellipse at 50% 65%, #517066, #061e1e 78%);
+}
+.training .fw-poster {
+  overflow: hidden;
+  isolation: isolate;
+  background: #0b2826;
+}
+.training .fw-poster .artWindow {
+  position: absolute;
+  width: auto;
+  height: 100%;
+  left: 50%;
+  translate: -50% 0;
+  z-index: -1;
+}
+.fw-poster .artWindow:after {
+  background: linear-gradient(0deg, #00110dc9, transparent 36%);
+}
+.training .fw-poster div {
+  z-index: 1;
+}
+.scene .loadMarket {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: 12px;
+}
+.scene .loadMarket strong {
+  font-size: 26px;
+  text-shadow: 0 2px 8px black;
+}
+.loadMarket .artWindow {
+  width: 100%;
+  opacity: 0.32;
+}
+.scene .hud,
+.scene .travel,
+.scene .controls,
+.scene .shelf,
+body .mission,
+body .advice {
+  background: #061e1ceb;
+  border: 1px solid #bee2d537;
+  box-shadow: 0 8px 26px #0003;
+  backdrop-filter: blur(12px);
+}
+body .mission,
+.scene .shelf {
+  border-left: 3px solid var(--gold);
+}
+.scene .travel button {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  min-height: 42px;
+  text-shadow: 0 1px 5px black;
+  border: 1px solid #ffffff26;
+  border-radius: 9px;
+}
+.scene .travel .artWindow {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -1;
+  opacity: 0.46;
+  transition: opacity 0.2s;
+}
+.scene .travel button:hover .artWindow {
+  opacity: 0.9;
+}
+.scene .travel button:hover {
+  border-color: var(--gold);
+}
+.scene .travel {
+  gap: 5px;
+}
+.movie .subtitle small {
+  display: inline-block;
+  border-bottom: 2px solid var(--gold);
+  padding-bottom: 5px;
+}
+body button:focus-visible {
+  outline: 2px solid #ffc16b;
+  outline-offset: 3px;
+}
+@media (max-width: 900px) {
+  .training .fw-poster .artWindow {
+    width: max(100%, 68svh);
+    height: auto;
+    top: 0;
+  }
+}
+@media (max-width: 680px) {
+  body .panel {
+    padding: 18px;
+  }
+  .panelTitle {
+    margin: -18px -18px 18px;
+    padding: 24px 16px;
+    min-height: 122px;
+  }
+  .panelTitle h2 {
+    font-size: 27px;
+    max-width: 82%;
+  }
+  .panelTitle small {
+    font-size: 9px;
+    letter-spacing: 0.1em;
+    max-width: 72%;
+  }
+  .panelTitle .artWindow {
+    min-width: 264px;
+    right: -44px;
+  }
+  .panelTitle .artWindow:after {
+    background: linear-gradient(90deg, #0b2826, #0b2826a6 43%, transparent);
+  }
+  .lab .heading {
+    padding: 15px;
+    min-height: 130px;
+    gap: 10px;
+  }
+  .lab .heading .artWindow {
+    min-width: 305px;
+    right: -63px;
+    opacity: 0.56;
+  }
+  .lab .heading small {
+    font-size: 9px;
+  }
+  .lab .heading h2 {
+    font-size: 30px;
+  }
+  .lab .heading button {
+    padding: 7px 10px;
+    font-size: 12px;
+  }
+  .lab .filters {
+    padding: 12px;
+  }
+  .lab .tabs button {
+    font-size: 12px;
+    padding: 8px 9px;
+  }
+  .guide .artWindow,
+  .fw-split .artWindow {
+    display: none;
+  }
+  .scene .travel button {
+    min-height: 31px;
+  }
+}
+.cards button{position:relative;isolation:isolate;overflow:hidden}
+.cards button .artWindow{position:absolute;top:0;right:0;width:100%;max-height:140px;z-index:-1}
+.cards button .artWindow:after{background:linear-gradient(0deg,#102e2c 20%,transparent 85%),linear-gradient(90deg,#102e2cbb,transparent)}
+.cards button:hover .artWindow{filter:brightness(1.13)}
+.training .fw-poster .artWindow{left:61%}
+@media(max-width:900px){.training .fw-poster .artWindow{left:55%}}
+@media(max-width:680px){.lab .filters{grid-template-columns:repeat(2,minmax(0,1fr))}.lab .heading small{letter-spacing:.07em}}
