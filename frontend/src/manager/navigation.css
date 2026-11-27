@@ -1,0 +1,96 @@
+
+.workspaceHeader .workNav [aria-current=page],.workspaceHeader .workNav .reportActive{
+  color:var(--mango);background:#ffbe241a;box-shadow:inset 0 -2px var(--mango)
+}
+@media(max-width:970px){
+  .storeDash .orderCard{grid-row:1}
+  .storeDash .decisionGrid{grid-template-columns:minmax(0,1fr)}
+  .storeDash .barGroup button:nth-child(even) span{visibility:hidden}
+  .storeDash .barGroup button:last-child span{visibility:visible}
+  .storeDash .barGroup button:nth-last-child(2) span{visibility:hidden}
+}
+@media(max-width:600px){
+  .hero .row{display:grid;grid-template-columns:1fr 1fr}
+  .hero .row .primary{grid-column:1/-1}
+  .hero .row .direct,.hero .row .primary{min-height:44px;white-space:nowrap}
+  .hero article{margin-bottom:max(72px,10svh)}
+  .hero .shade{background:linear-gradient(0deg,#00392f 48%,#00392fcf 56%,transparent 72%)}
+  .storeDash .workspaceTitle .workActions button{min-height:44px}
+  .storeDash .workspaceTitle p{font-size:13px}
+  .storeDash .modeNote{line-height:1.35}
+  .storeDash .managerMetrics strong{font-size:23px}
+}
+@media(max-width:600px) and (max-height:720px){
+  .hero h1{font-size:52px}
+  .hero article > p{font-size:14px}
+  .hero .shade{background:linear-gradient(0deg,#00392f 51%,#00392fbf 62%,transparent 74%)}
+}
+header.workspaceHeader{position:relative;z-index:12;padding-inline:clamp(12px,4vw,65px)}
+.workNav,.workNav button,.workNav a{display:flex;align-items:center}
+.workNav{gap:4px}
+.workNav button,.workNav a{font-size:14px;color:var(--text-muted);border-radius:10px;gap:8px;min-height:44px;padding:10px 14px;white-space:nowrap;font-weight:700}
+.workNav svg{width:18px;height:18px}
+.workNav button:hover,.workNav a:hover,.workNav button[aria-expanded=true]{background:var(--surface-raised);color:var(--cream)}
+.workMenu{position:relative}
+.workMenu button[aria-expanded=true] svg{transform:rotate(180deg)}
+#workTools{position:absolute;top:calc(100% + 8px);right:0;border:1px solid var(--border-strong);background:#073b34;padding:8px;min-width:236px;box-shadow:0 15px 40px #001b1980;border-radius:16px;max-height:calc(100svh - 110px);overflow:auto}
+#workTools button,#workTools a{width:100%;justify-content:flex-start;text-decoration:none;flex-direction:row;font-size:14px}
+#workTools .split{border-top:1px solid var(--border-strong);margin-top:5px}
+.workspaceHeader .brand{flex-shrink:0}
+.workspaceHeader .profile{max-width:145px;overflow:hidden}
+body .lab .workspaceTitle{display:flex;align-items:center;justify-content:space-between;gap:14px;margin:10px 0 18px;flex-wrap:wrap}
+.workspaceTitle h2{font-size:clamp(26px,2.45vw,38px);letter-spacing:-.045em;margin:0;color:var(--cream)}
+.workspaceTitle p{color:var(--text-muted);margin:4px 0 0;line-height:1.5}
+.workspaceTitle .workActions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.workActions button{font-size:14px;color:var(--cream);border:1px solid var(--border-strong);min-height:44px}
+.workActions svg{width:17px}
+.lab .workFilters{margin-top:0}
+.lab .workFilters label >select{max-width:100%}
+.workActions .resetFilters{color:var(--mango)}
+@media(max-width:1210px){
+ header.workspaceHeader{padding-inline:2vw}
+ .workNav button{padding:9px;gap:5px;font-size:13px}
+ .workspaceHeader .brand{font-size:19px}
+}
+@media(max-width:1080px){
+ .workNav>button svg{display:none}
+ .workspaceHeader .profile{max-width:104px}
+}
+@media(max-width:970px){
+ header.workspaceHeader{height:auto;min-height:0;display:flex;flex-wrap:wrap;gap:0;padding:9px 3vw 0}
+ .workspaceHeader .tools{margin-left:auto}
+ .workNav{order:3;width:100%;display:grid;grid-template-columns:repeat(5,1fr);gap:1px;margin-top:8px;border-top:1px solid var(--border);padding:5px 0}
+ .workNav>button,.workMenu>button{width:100%;font-size:clamp(10px,2.85vw,14px);flex-direction:column;gap:4px;min-height:50px;padding:5px 0}
+ .workNav>button svg{display:block}
+ #workTools{max-height:calc(100svh - 158px)}
+ .workNav button span{white-space:normal}
+ .workspaceHeader .tools .profile{margin-left:2px}
+}
+@media(max-width:600px){
+ body .lab .workspaceTitle{margin:0 0 12px;gap:8px}
+ .workspaceTitle .workActions button{font-size:12px;padding:7px 10px;min-height:44px}
+ .workspaceHeader .brand{font-size:17px}
+ .workspaceHeader .tools button{padding:8px}
+ .workspaceHeader .tools .profile{padding:7px}
+ .workspaceHeader .tools{gap:0}
+}
+
+/* Keep account and audio controls reachable on smaller laptops. */
+@media(min-width:971px) and (max-width:1210px){
+  body header:not(.workspaceHeader){padding-inline:2vw;gap:8px}
+  header:not(.workspaceHeader) .brand{font-size:18px}
+  header:not(.workspaceHeader) nav{gap:6px}
+  header:not(.workspaceHeader) nav button{padding-inline:4px;font-size:13px}
+  header:not(.workspaceHeader) .tools{gap:0}
+  header:not(.workspaceHeader) .tools .profile{max-width:104px;overflow:hidden;margin-left:0}
+}
+@media(max-width:970px){
+ header nav.open{max-height:calc(100svh - 86px);overflow-y:auto}
+ header nav.open button{width:100%;min-height:44px}
+}
+
+@media(max-width:970px){
+ header.workspaceHeader .workNav{min-width:0;grid-template-columns:repeat(5,minmax(0,1fr))}
+ header.workspaceHeader .workNav>button,header.workspaceHeader .workMenu>button{min-width:0;padding-inline:0;white-space:normal;font-size:clamp(10px,2.85vw,14px)}
+ header.workspaceHeader .workNav>button span{max-width:100%;overflow-wrap:anywhere}
+}
