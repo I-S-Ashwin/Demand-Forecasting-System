@@ -1,0 +1,42 @@
+body:has(.lab) {
+  background: var(--bg-gradient) fixed;
+}
+.lab .tabs {
+  background: var(--surface);
+  border: 1px solid var(--border);
+}
+.lab .tabs button {
+  color: var(--text-muted);
+}
+.lab .tabs button.on,
+.panel .chips .on {
+  background: var(--mango);
+  color: var(--ink);
+}
+.lab .tabs button:not(.on):hover {
+  background: var(--surface-raised);
+  color: var(--cream);
+}
+.lab .stats > div {
+  background: var(--surface);
+  color: var(--cream);
+  border: 1px solid var(--border);
+  border-top: 3px solid var(--mango);
+}
+.lab .stats > div small {
+  color: var(--text-muted);
+}
+.lab .stats > div strong {
+  color: var(--cream);
+}
+.lab .filters,
+.lab details {
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+}
+.lab tbody tr:hover {
+  background: #76e2b714;
+}
+.lab .heading {
+  border-color: var(--border-strong);
+}
