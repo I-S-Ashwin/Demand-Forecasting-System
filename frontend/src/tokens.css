@@ -1,0 +1,23 @@
+:root {
+  --bg: #042e28;
+  --bg-deep: #02211d;
+  --bg-gradient: linear-gradient(155deg, #064b3b 0%, #042e28 45%, #032420 100%);
+  --surface: #073b34;
+  --surface-raised: #0a4940;
+  --surface-accent: linear-gradient(145deg, #0d5044, #073831);
+  --border: #9be8c52b;
+  --border-strong: #9be8c552;
+
+  --cream: #fff9eb;
+  --text-muted: #bcd5cd;
+  --ink: #083b35;
+
+  --emerald: #00754d;
+  --mango: #ffbe24;
+  --mint: #76e2b7;
+  --sky: #7eb8ff;
+  --berry: #e86b7a;
+  --blue: #1264b0;
+  --plum: #734195;
+  --paper: #ffffff;
+}
