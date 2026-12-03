@@ -1,0 +1,76 @@
+/* The dashboard uses a light theme. The rest of the app stays dark. */
+body:has(.storeDash) #root,.storeDash:fullscreen{background:#edf2f0}
+.storeDash:fullscreen{overflow:auto}
+body .lab.storeDash{
+  --bg-deep:#edf2f0; --surface:#fff; --surface-raised:#f3f7f5; --surface-accent:#fff;
+  --border:#dbe4e1; --border-strong:#b7c6c1; --cream:#17313a; --text-muted:#4d625c;
+  --ink:#17313a; --mint:#0b8a6a; --sky:#d9682b; --line:var(--border);
+  max-width:1560px;padding:18px clamp(12px,2.6vw,40px) 40px;color:var(--cream)}
+.storeDash .workspaceTitle h2{color:var(--cream)}
+.storeDash .workspaceTitle p,.storeDash>p{color:var(--text-muted)}
+.storeDash .workActions button{background:#fff;color:var(--cream);border:1px solid var(--border-strong)}
+.storeDash .signal,.storeDash .change{color:#8a5200}
+.storeDash th{color:var(--cream)}
+.storeDash .managerMetrics>div,.storeDash .decisionGrid>div,.storeDash .lastRun{box-shadow:0 1px 3px #17313a14;border-radius:10px}
+
+.reportTabs{display:flex;gap:4px;overflow-x:auto;border-bottom:1px solid var(--border-strong);margin:4px 0 14px}
+.storeDash .reportTabs button{flex:none;min-height:44px;padding:8px 18px;border:0;border-radius:0;background:none;color:var(--text-muted);font-weight:650;border-bottom:3px solid transparent}
+.storeDash .reportTabs button[aria-pressed=true]{color:#075c47;border-bottom-color:var(--mint)}
+.storeDash .reportTabs button:not(.primary):not(:disabled):hover{box-shadow:none;color:var(--cream)}
+
+.slicers{display:flex;flex-wrap:wrap;gap:12px;align-items:flex-end;background:#fff;border:1px solid var(--border);border-radius:10px;padding:12px 16px}
+.slicers label{flex:1 1 170px;max-width:270px;font-size:13px;font-weight:650;color:var(--text-muted)}
+.storeDash .slicers button{min-height:44px;padding:8px 14px;border-radius:8px;border:1px solid var(--border-strong);background:#fff;color:var(--cream);font-size:14px}
+.storeDash .slicers button:disabled{opacity:.5;cursor:default}
+.slicers .fullScreen{margin-left:auto}
+.slicers svg{width:17px;height:17px}
+.storeDash .scope{margin:12px 2px;font-size:14px;color:var(--text-muted);line-height:1.4}
+.scope b{color:var(--cream)}
+.reportPage{transition:opacity .15s}
+.reportPage.busy{opacity:.55}
+.storeDash .reportNotice{color:var(--cream);padding:24px 4px}
+
+.kpis{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin-bottom:12px}
+.kpi{background:#fff;border:1px solid var(--border);border-left:4px solid var(--mint);border-radius:10px;padding:14px 16px;box-shadow:0 1px 3px #17313a14}
+.kpi>span{display:block;font-size:13px;font-weight:650;color:var(--text-muted)}
+.kpi>strong{display:block;font:700 clamp(25px,2.2vw,34px)/1.2 "Space Grotesk Variable",sans-serif;letter-spacing:-.03em;color:var(--cream);margin:4px 0}
+.kpi .long{font-size:.72em}
+.storeDash .kpi small{letter-spacing:0;text-transform:none;font-weight:500;line-height:1.35;margin:0;display:flex;align-items:center;gap:5px;font-size:13px;color:var(--text-muted)}
+.storeDash .kpi small.good{color:#07694f;font-weight:650}
+.storeDash .kpi small.watch{color:#8a5200;font-weight:650}
+.kpi small svg{width:15px;height:15px;flex:none}
+
+.storeDash .cards{margin:0;padding:0;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:12px}
+.card{grid-column:span var(--span);min-width:0;background:#fff;border:1px solid var(--border);border-radius:10px;padding:14px 16px;box-shadow:0 1px 3px #17313a14}
+.cardTop{display:flex;align-items:flex-start;gap:10px;margin-bottom:10px;min-height:40px}
+.cardTop>div{flex:1;min-width:0}
+.storeDash .card h3{font-size:16px;margin:0;color:var(--cream);letter-spacing:-.01em;line-height:1.35}
+.storeDash .cardTop p,.storeDash .fineNote{font-size:13px;color:var(--text-muted);margin:2px 0 0;line-height:1.45}
+.storeDash .fineNote{margin-top:12px}
+.storeDash .cardTop button{flex:none;width:36px;height:36px;min-height:0;padding:0;display:grid;place-items:center;border-radius:8px;background:none;color:var(--text-muted);border:1px solid var(--border)}
+.storeDash .cardTop button svg{margin:0;color:var(--text-muted);width:17px;height:17px}
+.cardTag{flex:none;font-size:12px;font-weight:650;color:var(--text-muted);background:var(--bg-deep);padding:4px 9px;border-radius:20px}
+.storeDash .points{margin:0;padding-left:18px;color:var(--cream);font-size:14.5px;line-height:1.5}
+.points li{margin-bottom:10px}
+.cardTable{overflow:auto;max-height:350px}
+.cardTable.tall{max-height:360px}
+.storeDash .cardTable table{width:100%;min-width:0;margin:0;border-collapse:collapse}
+.storeDash .cardTable th{position:sticky;top:0;z-index:1;font-size:13px;text-align:right;white-space:nowrap}
+.storeDash .cardTable td{text-align:right;font-variant-numeric:tabular-nums;border-bottom:1px solid var(--border)}
+.storeDash .cardTable :is(th,td):first-child{text-align:left}
+.matrix td{position:relative}
+.matrix i{position:absolute;left:8px;top:8px;bottom:8px;background:#bfe3d8;border-radius:3px}
+.matrix td span{position:relative}
+.storeDash .matrix td button{border:0;padding:0;min-height:26px;background:none;color:var(--cream);font-size:13px;text-align:left;border-radius:4px}
+.storeDash .matrix tr.on td{background:#e4f3ee}
+.cardTable .up{color:#07694f}.cardTable .down{color:#a8380c}
+
+.regionCard{grid-column:span 7;min-width:0}
+.storeDash .regions{border-radius:10px;box-shadow:0 1px 3px #17313a14;margin:0;padding:14px 16px}
+.storeDash .regions h3{font-size:16px}
+.cardTable.stores{max-height:820px}
+.storeDash .orderCard .primary{margin-top:16px}
+
+@media(max-width:1100px){.regionCard{grid-column:span 12}.kpis{grid-template-columns:repeat(3,minmax(0,1fr))}.card{grid-column:span 12}}
+@media(max-width:1100px) and (min-width:760px){.card[style*="span: 4"],.card[style*="span:4"]{grid-column:span 6}}
+@media(max-width:640px){.reportTabs{flex-wrap:wrap}.storeDash .reportTabs button{padding:8px 12px}.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.kpi{padding:12px}.kpi:first-child{grid-column:1/-1}.slicers label{flex-basis:130px}.slicers .fullScreen{display:none}.card{padding:12px}}
