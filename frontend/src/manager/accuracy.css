@@ -1,0 +1,18 @@
+.storeDash .accuracy{min-width:0;max-width:100%;margin-top:18px;padding:clamp(14px,2vw,26px);background:var(--surface);border:1px solid var(--border);border-radius:20px;color:var(--cream)}
+.accuracyTop,.accuracyKey{display:flex;align-items:center;flex-wrap:wrap;gap:12px}
+.accuracyTop{justify-content:space-between}
+.accuracy h3{margin:0}
+.storeDash .accuracy p{font-size:14px;color:var(--text-muted);line-height:1.55;margin:8px 0}
+.accuracy select{max-width:100%;margin:4px 0}
+.scoreTiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(165px,100%),1fr));gap:10px;margin:16px 0}
+.scoreTiles div{padding:14px;background:var(--bg-deep);border-radius:12px;font-size:13px;color:var(--text-muted)}
+.scoreTiles strong{display:block;font-size:26px;color:var(--cream);margin:5px 0}
+.accuracyKey{font-size:13px;margin-top:18px}
+.accuracyKey span:before{content:"";display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;background:var(--mint)}
+.accuracyBars{display:flex;gap:4px;overflow:auto;padding:10px 2px;max-width:100%}
+.storeDash .accuracyBars button{flex:1 0 52px;max-width:108px;font-size:12px;padding:5px 1px;display:block;color:var(--cream);border-radius:8px;background:transparent;border:1px solid transparent;cursor:pointer}
+.storeDash .accuracyBars button[aria-pressed=true]{border-color:var(--mint);background:var(--surface-raised)}
+.accuracyBars button span{height:126px;display:flex;align-items:end;justify-content:center;gap:3px;border-bottom:1px solid var(--border-strong);margin-bottom:6px}
+.accuracyBars i{background:var(--mint);width:30%;max-width:24px;border-radius:4px 4px 0 0}
+.accuracyBars i+i,.accuracyKey span+span:before{background:var(--cream)}
+.accuracy summary{cursor:pointer;color:var(--mint);padding:10px 0}
