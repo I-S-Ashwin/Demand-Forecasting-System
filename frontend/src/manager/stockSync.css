@@ -1,0 +1,9 @@
+.stockSync{background:#073e36;color:#fffbea;border:1px solid #347768;padding:18px;border-radius:18px;margin:14px 0;overflow-wrap:anywhere;min-width:0}
+.stockSync p{color:#e1f4ed;line-height:1.5;margin:9px 0}
+.stockSync summary,.stockSync a{color:#ffcf52;cursor:pointer;font-weight:700;padding:10px 0}
+.stockSync details{border-top:1px solid #46776f;margin-top:10px}
+.stockSync input,.stockSync button{max-width:100%;margin:8px 8px 8px 0;padding:10px;border-radius:9px;background:#fffbea;color:#083e34}
+.stockSync button{background:#ffc435;cursor:pointer;font-weight:700}
+.stockSync button:disabled{opacity:.55;cursor:default}
+.stockSync .balances{max-height:190px;overflow:auto}
+.stockSync code{white-space:normal}

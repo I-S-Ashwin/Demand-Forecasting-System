@@ -1,0 +1,12 @@
+.register .registerHead,.register form{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.register .registerHead h3{margin:0 0 4px}
+.register .registerHead span{font-size:13px;color:var(--text-muted)}
+.register .registerHead strong{margin-left:auto;color:var(--mint);font-size:21px}
+.register .registerHead button{border:1px solid var(--border-strong);min-height:44px}
+.register form{align-items:flex-end}
+.register form label{flex:1 1 170px;min-width:0}
+.register form :is(input,select){display:block;width:100%;margin-top:6px;min-height:44px}
+.register form button{min-height:46px}
+.register [role=status]:not(:empty){margin-top:15px;color:var(--mango)}
+.register p{color:var(--text-muted);line-height:1.5}
+@media(max-width:640px){.register .registerHead strong{margin-left:0}.register form button{width:100%}}
