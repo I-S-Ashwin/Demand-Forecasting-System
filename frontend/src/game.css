@@ -1,0 +1,29 @@
+body .panel, .lesson .lessonDesk, .lesson .coach {
+  background:linear-gradient(140deg,#085445,#042f2b 72%);
+  border:1px solid #92e4be59;
+  box-shadow:0 20px 64px #00181566;
+}
+.panel .badge {background:#05332d;border-color:#92e4be45}
+.panel .badge > svg {color:var(--mango)}
+.scene .mission, .scene .shelf, .scene .travel button {background-color:#003e36ed}
+.scene .mission {border-left:4px solid var(--mango)}
+.scene .travel button:hover {border-color:var(--mango)}
+.lesson .track .done {background:var(--mango)}
+.lesson .orders button[aria-pressed=true] {background:#006948;color:white;border-color:var(--mango)}
+.lesson .coach kbd {background:var(--cream);color:var(--ink)}
+.lesson .coach strong {color:#ffdb66}
+.movie .subtitle {text-shadow:0 2px 5px #001d19}
+
+.scene.preview .portraitToggle {
+  position:absolute;
+  bottom:10px;
+  right:10px;
+  z-index:2;
+  color:var(--cream);
+  background:#002d24eb;
+  border:1px solid #ffffff70;
+  font-size:13px;
+  padding:9px 15px;
+}
+.scene.preview .portraitToggle:hover {background:#00754d}
+
