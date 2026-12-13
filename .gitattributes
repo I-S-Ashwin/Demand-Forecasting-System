@@ -1,0 +1,5 @@
+*.ipynb -text
+*.joblib binary
+*.gz binary
+*.glb binary
+*.cmd text eol=crlf
