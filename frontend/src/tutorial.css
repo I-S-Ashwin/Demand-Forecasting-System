@@ -1,0 +1,757 @@
+.training {
+  min-height: 100svh;
+  background:
+    radial-gradient(ellipse at 70% 20%, #1a4742, transparent 65%), #061716;
+  color: #fcfaf1;
+}
+.training .fw-content {
+  outline: none;
+}
+.training button:focus-visible {
+  outline: 3px solid #fff;
+}
+.fw-top,
+.fw-progress,
+.fw-voice,
+.fw-split,
+.fw-actions,
+.fw-read,
+.fw-key,
+.fw-days,
+.fw-score,
+.fw-note,
+.fw-tip,
+.fw-goal,
+.fw-poster div,
+.fw-key span,
+.fw-picks i {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.fw-top,
+.fw-split,
+.fw-actions,
+.fw-read {
+  justify-content: space-between;
+}
+.fw-top {
+  background: #071917;
+  padding: 9px 3vw;
+  border-bottom: 1px solid var(--line);
+}
+.fw-top b {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 21px;
+  letter-spacing: -0.04em;
+}
+.fw-top button,
+.training .fw-back,
+.training .fw-more {
+  font-size: 14px;
+}
+.fw-voice {
+  gap: 2px;
+}
+.fw-voice button[aria-pressed="true"],
+.fw-days button[aria-pressed="true"] {
+  color: var(--mint);
+  background: #89e6bc20;
+}
+.fw-progress {
+  justify-content: center;
+  padding: 12px 2vw;
+  gap: clamp(12px, 3vw, 60px);
+  background: #0b2422;
+  color: #a2b7b2;
+  font-size: 13px;
+  font-weight: 700;
+}
+.fw-progress span {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+.fw-progress i {
+  display: grid;
+  place-items: center;
+  width: 25px;
+  height: 25px;
+  border-radius: 50%;
+  border: 1px solid var(--line);
+  font-style: normal;
+}
+.fw-progress .current {
+  color: var(--gold);
+}
+.fw-progress .current i {
+  background: var(--gold);
+  color: #102323;
+}
+.fw-progress .past {
+  color: var(--mint);
+}
+.fw-progress svg {
+  width: 15px;
+}
+.fw-caption {
+  padding: 10px 4%;
+  background: #000b;
+  color: white;
+  text-align: center;
+  line-height: 1.45;
+}
+.training .fw-focus:not(:disabled) {
+  outline: 2px solid var(--gold);
+  outline-offset: 4px;
+  animation: signal 2s infinite;
+}
+.training .fw-focus:focus-visible {
+  outline-color: white;
+}
+@keyframes signal {
+  0%,
+  100% {
+    box-shadow: 0 0 0 7px #ffad5012;
+  }
+  50% {
+    box-shadow:
+      0 0 0 10px #ffad5026,
+      0 0 34px #ffad5033;
+  }
+}
+@keyframes arrive {
+  from {
+    opacity: 0.1;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.training .fw-action {
+  min-height: 50px;
+  padding: 13px 25px;
+  gap: 22px;
+}
+.briefing,
+.fw-desk,
+.fw-coach,
+.fw-dialog[open],
+.fw-score {
+  animation: arrive 0.38s ease-out;
+}
+.briefing {
+  display: grid;
+  grid-template-columns: 48% 52%;
+  min-height: calc(100svh - 62px);
+}
+.fw-poster {
+  position: relative;
+  background:
+    linear-gradient(0deg, #041210b8, transparent 35%),
+    url(/manager.png) 64% center/cover;
+}
+.fw-poster div {
+  position: absolute;
+  bottom: 6%;
+  left: 7%;
+  font-weight: bold;
+  text-shadow: 0 1px 6px #000;
+}
+.fw-poster svg,
+.fw-note svg,
+.fw-tip svg,
+.fw-score,
+.fw-goal svg {
+  color: var(--gold);
+}
+.briefText {
+  align-self: center;
+  max-width: 780px;
+  padding: 5vh 5vw;
+}
+.training .briefText h1 {
+  font-size: clamp(48px, 5.5vw, 100px);
+  letter-spacing: -0.065em;
+  line-height: 0.98;
+  margin: 22px 0;
+}
+.briefText em {
+  color: var(--mint);
+  font-style: normal;
+}
+.briefText > p {
+  font-size: clamp(17px, 1.3vw, 22px);
+}
+.training p b {
+  color: white;
+}
+.fw-goal,
+.fw-tip {
+  background: #ffffff08;
+  border-left: 3px solid var(--gold);
+  padding: 16px 19px;
+  border-radius: 0 12px 12px 0;
+}
+.fw-goal {
+  margin-top: 24px;
+  align-items: flex-start;
+  gap: 16px;
+}
+.fw-goal svg {
+  width: 30px;
+  height: 30px;
+}
+.fw-goal strong {
+  font-size: 20px;
+}
+.fw-goal p {
+  margin: 5px 0 0;
+}
+.briefText .fw-note {
+  font-size: 15px;
+  margin: 24px 0 30px;
+}
+.training .fw-back {
+  color: #c0d9d2;
+}
+.briefText .fw-back,
+.fw-coach .fw-back {
+  display: flex;
+  margin-top: 13px;
+}
+.fw-floor,
+.fw-viewport {
+  position: relative;
+}
+.fw-viewport,
+.fw-viewport .scene.play {
+  height: max(510px, calc(100svh - 110px));
+  min-height: 0;
+}
+.fw-coach,
+.fw-desk,
+.fw-dialog {
+  color: #fff;
+  background: linear-gradient(130deg, #143835f5, #071f1efc);
+  border: 1px solid #b8ffe630;
+  box-shadow: 0 24px 64px #0005;
+  border-radius: 24px;
+}
+.fw-coach {
+  position: absolute;
+  left: 3vw;
+  top: 15%;
+  padding: 26px;
+  width: min(345px, 32vw);
+  backdrop-filter: blur(14px);
+}
+.training h2 {
+  margin: 7px 0;
+  font-size: clamp(30px, 2.7vw, 46px);
+}
+.fw-coach p {
+  font-size: 17px;
+  color: #e0ebe7;
+  margin: 18px 0 26px;
+}
+.fw-coach kbd {
+  background: #ffffff1f;
+  border: 1px solid #fff6;
+  border-radius: 6px;
+  padding: 1px 6px;
+}
+.training .waypoint {
+  position: absolute;
+  top: 27%;
+  left: 50%;
+  translate: -50% 0;
+  flex-direction: column;
+  gap: 0;
+  color: var(--gold);
+  padding: 0;
+  filter: drop-shadow(0 3px 7px #0009);
+}
+.waypoint span {
+  padding: 10px 16px;
+  border-radius: 24px;
+  background: var(--gold);
+  color: #162621;
+  white-space: nowrap;
+}
+.waypoint svg {
+  width: 42px;
+  height: 42px;
+  stroke-width: 3;
+  animation: bob 1.5s ease-in-out infinite;
+}
+@keyframes bob {
+  50% {
+    transform: translateY(7px);
+  }
+}
+.training .fw-desk {
+  max-width: 920px;
+  width: 94%;
+  margin: clamp(14px, 3vh, 46px) auto;
+  padding: clamp(20px, 3vh, 40px) clamp(20px, 3vw, 46px);
+}
+.fw-content {
+  display: flow-root;
+}
+.fw-tag {
+  text-align: right;
+  color: var(--mint);
+  font-weight: 700;
+  line-height: 1.6;
+  font-size: 13px;
+}
+.fw-desk p,
+.fw-dialog p {
+  font-size: 16px;
+}
+.training .fw-more,
+.fw-dialog button[aria-label],
+.fw-days button {
+  border: 1px solid #ffffff38;
+  color: var(--mint);
+}
+.fw-glass {
+  padding: 15px 20px;
+  border-radius: 16px;
+  background: #041918aa;
+  border: 1px solid var(--line);
+}
+.fw-key {
+  gap: 24px;
+  font-size: 13px;
+  margin: 12px 0 16px;
+}
+.fw-key span {
+  gap: 7px;
+}
+.fw-bars .fw-key span:before {
+  content: "";
+  background: var(--gold);
+  width: 10px;
+  height: 10px;
+  border-radius: 3px;
+}
+.fw-bars .fw-key span + span:before,
+.fw-barsGrid i + i {
+  background: var(--mint);
+}
+.fw-barsGrid {
+  display: grid;
+  height: clamp(100px, 17svh, 220px);
+  grid-template-columns: repeat(16, minmax(0, 1fr));
+  margin: 0 0 30px;
+  background: repeating-linear-gradient(
+    0deg,
+    #ffffff19 0 1px,
+    transparent 1px 25%
+  );
+}
+.fw-barsGrid button {
+  position: relative;
+  height: 100%;
+  padding: 0;
+  gap: 2px;
+  align-items: flex-end;
+  border-radius: 6px;
+}
+.fw-barsGrid button[aria-pressed="true"] {
+  background: #fff2;
+  outline: 1px solid #fff9;
+}
+.fw-barsGrid i {
+  width: 34%;
+  max-width: 18px;
+  background: var(--gold);
+  border-radius: 4px 4px 0 0;
+}
+.fw-barsGrid span {
+  position: absolute;
+  bottom: -22px;
+  font-size: 12px;
+}
+.fw-read {
+  background: #ffffff0d;
+  padding: 12px 16px;
+  border-radius: 10px;
+  font-size: 14px;
+}
+.fw-read strong,
+.fw-score.won,
+.fw-explain strong {
+  color: var(--mint);
+}
+.fw-tip,
+.training .fw-tip {
+  color: #f6f3e7;
+  line-height: 1.45;
+  margin: 16px 0;
+  padding: 12px 16px;
+}
+.fw-actions {
+  margin: 22px 0 6px;
+}
+.fw-desk .fw-fine {
+  font-size: 13px;
+  margin: 20px 0 0;
+}
+.fw-picks,
+.fw-metrics,
+.fw-explain {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+  margin: 26px 0;
+}
+.fw-picks button,
+.fw-metrics div,
+.fw-explain div {
+  border: 1px solid var(--line);
+  background: #04191899;
+  padding: 24px 12px;
+  border-radius: 16px;
+  flex-direction: column;
+  text-align: center;
+}
+.fw-picks button {
+  gap: 5px;
+  color: #bbd2ce;
+  font-size: 13px;
+}
+.fw-picks button:hover,
+.fw-picks button[aria-pressed="true"] {
+  background: #8ae6be19;
+  border-color: var(--mint);
+}
+.fw-picks span {
+  font-size: 18px;
+  color: #fff;
+}
+.fw-picks strong,
+.fw-metrics b {
+  display: block;
+  font-size: clamp(26px, 3vw, 44px);
+  color: white;
+  letter-spacing: -0.04em;
+}
+.fw-picks i {
+  color: var(--mint);
+  font-style: normal;
+  margin-top: 8px;
+  gap: 3px;
+}
+.fw-picks .fw-focus i {
+  color: var(--gold);
+}
+.fw-stock > svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: clamp(130px, 22svh, 260px);
+}
+.fw-stock .fw-key {
+  margin-top: 0;
+  justify-content: space-between;
+}
+.fw-stock .fw-key span + span {
+  color: var(--gold);
+}
+.training .fw-stock input[type="range"] {
+  display: block;
+  width: 96%;
+  margin: 8px auto 12px;
+  accent-color: var(--gold);
+  padding: 0;
+  cursor: pointer;
+  height: 22px;
+}
+.fw-days {
+  justify-content: center;
+  gap: 25px;
+  margin: 18px 0 6px;
+}
+.fw-days button {
+  padding: 10px 26px;
+}
+.fw-score {
+  margin: 18px 0;
+  gap: 22px;
+}
+.fw-score svg {
+  width: 72px;
+  height: 72px;
+  stroke-width: 1.4;
+}
+.fw-score strong {
+  font-size: clamp(54px, 6vw, 90px);
+  line-height: 1;
+  letter-spacing: -0.065em;
+}
+.fw-score p {
+  margin: 3px 0;
+}
+.fw-dialog {
+  width: min(94%, 1060px);
+  padding: 0;
+  max-height: 94svh;
+}
+.fw-dialog section {
+  padding: clamp(20px, 3vw, 46px);
+}
+.fw-dialog::backdrop {
+  background: #00100fd9;
+  backdrop-filter: blur(9px);
+}
+.fw-dialog h2 {
+  margin-bottom: 22px;
+}
+.fw-dialog .fw-barsGrid {
+  height: 30svh;
+}
+.fw-dialog .fw-stock > svg {
+  max-height: 38svh;
+}
+.fw-dialog .fw-focus {
+  margin-top: 8px;
+}
+.fw-dialog .fw-voice button {
+  border: 0;
+}
+@media (max-width: 900px) {
+  .fw-top span {
+    display: none;
+  }
+  .fw-viewport,
+  .fw-viewport .scene.play {
+    height: 41svh;
+    min-height: 250px;
+  }
+  .fw-coach {
+    position: relative;
+    left: auto;
+    top: auto;
+    margin: -18px auto 20px;
+    width: min(94%, 570px);
+  }
+  .training .waypoint {
+    top: 18%;
+  }
+  .briefing {
+    grid-template-columns: 1fr;
+    min-height: auto;
+  }
+  .fw-poster {
+    height: 30svh;
+    background-position: center 39%;
+  }
+  .briefText {
+    padding: 25px 6vw;
+  }
+  .fw-progress {
+    gap: 12px;
+  }
+  .fw-desk .fw-split {
+    flex-wrap: wrap;
+  }
+}
+@media (max-width: 700px) {
+  .fw-top {
+    padding: 6px;
+  }
+  .fw-top b {
+    position: static;
+    transform: none;
+    margin-right: auto;
+    font-size: 18px;
+  }
+  .fw-progress span:not(.current) {
+    font-size: 0;
+    gap: 0;
+  }
+  .fw-progress {
+    gap: 8px;
+  }
+  .fw-tag {
+    display: none;
+  }
+  .fw-split {
+    gap: 6px;
+  }
+  .training .briefText h1 {
+    font-size: 43px;
+    margin: 10px 0;
+  }
+  .fw-desk p,
+  .fw-dialog p,
+  .briefText > p,
+  .fw-coach p {
+    font-size: 15px;
+    margin: 12px 0;
+  }
+  .fw-goal {
+    margin-top: 14px;
+    padding: 12px;
+  }
+  .fw-goal strong {
+    font-size: 17px;
+  }
+  .fw-note,
+  .fw-tip,
+  .fw-goal p {
+    font-size: 14px;
+  }
+  .briefText .fw-note {
+    margin: 16px 0 22px;
+  }
+  .training .fw-desk {
+    padding: 18px 14px;
+  }
+  .fw-glass {
+    padding: 10px;
+  }
+  .fw-read {
+    padding: 10px 6px;
+    font-size: 12px;
+    gap: 5px;
+    flex-wrap: wrap;
+  }
+  .fw-key {
+    font-size: 12px;
+    gap: 10px;
+  }
+  .fw-picks,
+  .fw-metrics {
+    gap: 12px;
+  }
+  .fw-picks button,
+  .fw-metrics div {
+    padding: 16px 0;
+    font-size: 12px;
+  }
+  .fw-picks span,
+  .fw-picks i {
+    font-size: 12px;
+  }
+  .fw-picks svg {
+    width: 13px;
+  }
+  .fw-picks strong,
+  .fw-metrics b {
+    font-size: 23px;
+  }
+  .fw-explain {
+    grid-template-columns: 1fr;
+    gap: 6px;
+  }
+  .fw-explain div {
+    padding: 10px;
+  }
+  .fw-explain p {
+    margin: 3px 0;
+  }
+  .fw-actions {
+    flex-wrap: wrap;
+  }
+  .training .fw-action {
+    padding: 12px 15px;
+    gap: 10px;
+  }
+  .fw-voice button {
+    padding: 10px;
+  }
+  .fw-voice span {
+    display: none;
+  }
+  .fw-days button {
+    padding: 9px 14px;
+  }
+  .fw-coach {
+    padding: 20px;
+  }
+}
+.training.still * {
+  animation: none !important;
+  transition: none !important;
+}
+@media (prefers-reduced-motion: reduce) {
+  .training * {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+.training .fw-focus {
+  scroll-margin: 26px;
+}
+.fw-stock {
+  container-type: inline-size;
+}
+.fw-stock > svg,
+.training .fw-stock input[type="range"] {
+  max-width: 70svh;
+  margin-inline: auto;
+}
+.fw-dialog .fw-stock > svg,
+.training .fw-dialog .fw-stock input[type="range"] {
+  max-width: 126svh;
+}
+@media (min-width: 901px) and (max-height: 900px) {
+  .training .fw-desk {
+    margin: 12px auto;
+    padding: 18px 32px;
+  }
+  .fw-desk p {
+    margin: 10px 0;
+  }
+  .fw-desk .fw-actions {
+    margin-top: 16px;
+  }
+  .fw-desk .fw-glass {
+    padding: 10px 16px;
+  }
+  .fw-desk .fw-days {
+    margin: 13px 0 4px;
+  }
+  .fw-desk .fw-split h2 {
+    margin: 4px 0;
+  }
+  .fw-desk .fw-metrics {
+    margin: 14px 0;
+  }
+  .fw-desk .fw-metrics div {
+    padding: 14px;
+  }
+}
+@media (max-width: 700px) {
+  .fw-dialog .fw-stock > svg {
+    height: 24svh;
+    max-height: 200px;
+  }
+  .fw-desk .fw-barsGrid {
+    height: 14svh;
+  }
+  .fw-desk .fw-key {
+    margin: 9px 0;
+  }
+  .fw-desk .fw-tip {
+    margin: 10px 0;
+  }
+  .fw-desk .fw-actions {
+    margin-top: 16px;
+  }
+  .fw-desk .fw-metrics {
+    margin: 12px 0;
+  }
+  .fw-desk .fw-score {
+    margin: 12px 0;
+  }
+}

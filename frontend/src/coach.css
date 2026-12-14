@@ -1,0 +1,10 @@
+.training .fw-desk, .training .fw-coach, .training .fw-dialog {
+  background:linear-gradient(140deg,#075046,#042f2b 72%);
+  border:1px solid #92e4be59;
+}
+.training .fw-top {background:#003b33}
+.training .fw-progress .current {color:var(--mango)}
+.training .fw-progress .past {color:var(--mint)}
+.training .fw-tip {background:#006143;border-left:4px solid var(--mango);color:white}
+.training .fw-back:hover {background:#08674c}
+.training .fw-caption {color:var(--cream)}
