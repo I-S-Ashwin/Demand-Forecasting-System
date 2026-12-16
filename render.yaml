@@ -1,0 +1,24 @@
+services:
+  - type: web
+    name: favorita-world
+    runtime: docker
+    region: singapore
+    branch: main
+    plan: free
+    autoDeployTrigger: commit
+    healthCheckPath: /healthz
+    envVars:
+      - key: DATABASE_URL
+        sync: false
+      - key: DAILY_TOKEN
+        sync: false
+      - key: DJANGO_SECRET_KEY
+        generateValue: true
+      - key: EXTERNAL_SCHEDULE
+        value: "1"
+      - key: OPENBLAS_NUM_THREADS
+        value: "1"
+      - key: OMP_NUM_THREADS
+        value: "1"
+      - key: MALLOC_ARENA_MAX
+        value: "2"

@@ -1,0 +1,27 @@
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: favorita
+      POSTGRES_USER: favorita
+      POSTGRES_PASSWORD: ${PGPASSWORD:?Set a local database password}
+    volumes:
+      - games:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U favorita"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+  world:
+    build: .
+    ports: ["127.0.0.1:8002:8002"]
+    environment:
+      PGHOST: db
+      PGPASSWORD: ${PGPASSWORD}
+      DJANGO_SECRET_KEY: ${DJANGO_SECRET_KEY:?Set a private application key}
+    depends_on:
+      db:
+        condition: service_healthy
+volumes:
+  games:
+

@@ -1,0 +1,27 @@
+name: Save daily forecasts
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '17 5 * * *'
+permissions: {}
+concurrency:
+  group: daily-forecast
+  cancel-in-progress: false
+jobs:
+  snapshot:
+    if: ${{ vars.FAVORITA_URL != '' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 17
+    env:
+      SITE: ${{ vars.FAVORITA_URL }}
+      DAILY_TOKEN: ${{ secrets.DAILY_TOKEN }}
+    steps:
+      - name: Save today's 16-day forecasts
+        shell: bash
+        run: |
+          set -euo pipefail
+          [[ "$SITE" =~ ^https://[a-zA-Z0-9-]+\.onrender\.com/?$ ]]
+          test "${#DAILY_TOKEN}" -ge 32
+          curl --fail --silent --show-error --max-time 300 --retry 2 --retry-delay 20 \
+            -X POST -H "Authorization: Bearer $DAILY_TOKEN" "${SITE%/}/internal/daily" \
+            | python -c "import json,sys; assert json.load(sys.stdin)['status']=='complete'"
