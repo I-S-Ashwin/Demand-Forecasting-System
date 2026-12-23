@@ -14,6 +14,7 @@ Owners and links to pull requests still need to be filled in by the team.
 | 5 | Test results and explanations | Notebook 07 | | Done |
 | 5 | Demand patterns, model per pattern, inventory | Notebooks 08, 10, 11 | | Done |
 | 6 | Final forecast and app walkthrough | Notebooks 09, 12 | | Done |
+| 6 | 30 and 60-day forecasts | Notebook 13 | | Done |
 | 6 | Dashboard and API | `frontend/`, `backend/` | | Done |
 | 6 | Report and model card | `docs/` | | Done |
 | 7 | Push to GitHub, with everyone committing their own part | GitHub | | To do |

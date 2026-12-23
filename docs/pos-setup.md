@@ -39,6 +39,8 @@ Keep events chronological. Equal timestamps use file order. HTTP 200 reports add
 
 ## Rolling forecasts
 
+This is off by default. The app shows the dataset forecast for 16 to 31 August 2017, and imported sales only change the stock balance. To forecast from tomorrow with your own sales, set `LIVE_DATES=1` and restart the app. The rest of this section describes that mode.
+
 The forecast runs from tomorrow through day 16 in mainland Ecuador time (UTC−05). Open manager screens check the stock revision and calendar date every seven seconds. The forecast API recalculates on request. Keep using the account that owns the POS connection.
 
 - Each sale contributes to its local calendar day. Imported events use their occurrence time and manual sales use the time saved. Today can be incomplete. Only sales feed demand. Counts, returns, waste and receipts affect stock and order quantities. A new count does not erase earlier sales.
