@@ -1,9 +1,10 @@
 import { useRef, useState, useEffect } from "react"
 import { LayoutDashboard, ChartNoAxesCombined, Boxes, History, ChevronDown,
-  Activity, ChartSpline, BookOpen, Target, Store, Trophy, Code, GraduationCap } from "lucide-react"
+  Activity, ChartSpline, BookOpen, Target, Store, Trophy, Code, GraduationCap, Home } from "lucide-react"
 import "./navigation.css"
 
 const core = [
+  ["Home", Home],
   ["Dashboard", LayoutDashboard], ["Forecast lab", ChartNoAxesCombined],
   ["Inventory", Boxes], ["History", History],
 ] as const

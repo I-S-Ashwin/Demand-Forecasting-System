@@ -59,7 +59,7 @@ body .lab .workspaceTitle{display:flex;align-items:center;justify-content:space-
 @media(max-width:970px){
  header.workspaceHeader{height:auto;min-height:0;display:flex;flex-wrap:wrap;gap:0;padding:9px 3vw 0}
  .workspaceHeader .tools{margin-left:auto}
- .workNav{order:3;width:100%;display:grid;grid-template-columns:repeat(5,1fr);gap:1px;margin-top:8px;border-top:1px solid var(--border);padding:5px 0}
+ .workNav{order:3;width:100%;display:grid;grid-template-columns:repeat(6,1fr);gap:1px;margin-top:8px;border-top:1px solid var(--border);padding:5px 0}
  .workNav>button,.workMenu>button{width:100%;font-size:clamp(10px,2.85vw,14px);flex-direction:column;gap:4px;min-height:50px;padding:5px 0}
  .workNav>button svg{display:block}
  #workTools{max-height:calc(100svh - 158px)}
@@ -90,7 +90,12 @@ body .lab .workspaceTitle{display:flex;align-items:center;justify-content:space-
 }
 
 @media(max-width:970px){
- header.workspaceHeader .workNav{min-width:0;grid-template-columns:repeat(5,minmax(0,1fr))}
+ header.workspaceHeader .workNav{min-width:0;grid-template-columns:repeat(6,minmax(0,1fr))}
  header.workspaceHeader .workNav>button,header.workspaceHeader .workMenu>button{min-width:0;padding-inline:0;white-space:normal;font-size:clamp(10px,2.85vw,14px)}
  header.workspaceHeader .workNav>button span{max-width:100%;overflow-wrap:anywhere}
 }
+
+/* The same menu sits on top of the picture on the home page. */
+header.workspaceHeader.transparent{position:absolute;background:linear-gradient(180deg,#002d29f5,#002d29b8 70%,transparent)}
+.workspaceHeader{background:#02211d}
+@media(max-width:970px){header.workspaceHeader.transparent{background:#02211df2}}

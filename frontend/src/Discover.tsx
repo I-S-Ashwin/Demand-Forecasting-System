@@ -17,13 +17,45 @@ export default function Discover({ go }) {
         {[
           ["54", "stores"],
           ["33", "product families"],
-          ["16", "days to forecast"],
-          ["10", "achievements"],
+          ["30 / 60", "days to forecast"],
+          ["18.5%", "better than last week"],
         ].map(([n, k]) => (
           <div key={k}>
             <b>{n}</b>
             <span>{k}</span>
           </div>
+        ))}
+      </div>
+      <small>01　/　CHOOSE YOUR PATH</small>
+      <h2>Where will you start?</h2>
+      <div className="cards">
+        {[
+          [
+            ChartNoAxesCombined,
+            "Forecast dashboard",
+            "See the 30 and 60-day forecasts, their accuracy, and results by state, store and product.",
+            "Dashboard",
+          ],
+          [
+            Boxes,
+            "Inventory",
+            "Place a simulated order and test a late delivery or promotion.",
+            "Inventory",
+          ],
+          [
+            Store,
+            "Store floor",
+            "Choose your character, walk the aisles and visit the warehouse.",
+            "Character",
+          ],
+        ].map(([Icon, title, desc, to]: any) => (
+          <button key={title} onClick={() => go(to)}>
+            <Artwork name={title==="Store floor"?"Character":to==="Dashboard"?"Forecast lab":to}/><Icon />
+            <h3>
+              {title} <ArrowUpRight />
+            </h3>
+            <p>{desc}</p>
+          </button>
         ))}
       </div>
       <div className="introSplit">
@@ -36,7 +68,7 @@ export default function Discover({ go }) {
           <span>Quito · Morning shift</span>
         </div>
         <div>
-          <small>01　/　THE DECISION</small>
+          <small>02　/　THE DECISION</small>
           <h2>Can you keep the shelves stocked?</h2>
           <p>
             Try a one-day example. You have 40 cartons of milk and expect to
@@ -67,38 +99,6 @@ export default function Discover({ go }) {
             Start tutorial <ArrowRight />
           </button>
         </div>
-      </div>
-      <small>02　/　CHOOSE YOUR PATH</small>
-      <h2>Where will you start?</h2>
-      <div className="cards">
-        {[
-          [
-            Store,
-            "Store floor",
-            "Choose your character, walk the aisles and visit the warehouse.",
-            "Character",
-          ],
-          [
-            ChartNoAxesCombined,
-            "Store dashboard",
-            "Check demand, stock and delivery dates before planning an order.",
-            "Dashboard",
-          ],
-          [
-            Boxes,
-            "Inventory",
-            "Place a simulated order and test a late delivery or promotion.",
-            "Inventory",
-          ],
-        ].map(([Icon, title, desc, to]: any) => (
-          <button key={title} onClick={() => go(to)}>
-            <Artwork name={title==="Store floor"?"Character":to==="Dashboard"?"Forecast lab":to}/><Icon />
-            <h3>
-              {title} <ArrowUpRight />
-            </h3>
-            <p>{desc}</p>
-          </button>
-        ))}
       </div>
       <div className="help">
         <div>

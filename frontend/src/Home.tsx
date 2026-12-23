@@ -48,7 +48,7 @@ export default function Home({ go, reduced }) {
         <div className="shade" />
         <article ref={title}>
           <small>
-            <i /> RETAIL SIMULATION
+            <i /> INTELLIGENT DEMAND FORECASTING
           </small>
           <h1>
             Favorita
@@ -56,7 +56,7 @@ export default function Home({ go, reduced }) {
             <em>World</em>
           </h1>
           <p>
-            Run a supermarket in Quito. Forecast demand, order stock and keep your shelves full for 16 days.
+            See what 54 stores in Ecuador will sell over the next 30 or 60 days, how accurate the forecast is, and how much to order.
           </p>
           <div className="row">
             <button className="primary" onClick={() => go("Dashboard")}>

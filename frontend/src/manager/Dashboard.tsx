@@ -3,15 +3,16 @@ import DemandChart,{units,whole} from "./DemandChart"
 import "./dashboard.css"
 import Accuracy from "./Accuracy"
 
-export default function Dashboard({data,q,terms,go,result,openResults}) {
-  const {plan,series,dates}=data
-  const total=series.Selected.reduce((a,b)=>a+b,0)
+export default function Dashboard({data,longer,wanted,q,terms,go,result,openResults}) {
+  const {plan,dates}=data
+  const shown=longer||data
+  const total=shown.series.Selected.reduce((a,b)=>a+b,0)
   const delivery=q.lead+(q.mode==="Sandbox" && terms.event==="Late truck"?2:0)
   const status=plan.needs_review?"Sales are irregular. Check before ordering.":
     plan.below_reorder_point?"Stock is running low":"Stock should last until the delivery"
   const tiles=[
     [PackageOpen,"In stock now",whole(plan.on_hand),data.recorded?"Recorded units":"Estimated units"],
-    [ChartColumn,"Expected sales",whole(total),"Units over 16 days"],
+    [ChartColumn,"Expected sales",wanted&&!longer?"…":whole(total),"Units over "+(wanted||shown.dates.length)+" days"],
     [Truck,"Delivery",dates[delivery] || "After these 16 days",delivery+" days after you order"]
   ] as const
   return <div className="managerBody">
@@ -29,12 +30,13 @@ export default function Dashboard({data,q,terms,go,result,openResults}) {
         <button className="primary" onClick={()=>go("Inventory")}>Review order <ArrowRight/></button>
         <p className="fine">Planning only. No purchase is sent.</p>
         <details><summary>How is this calculated?</summary>
-          <p>We add up {q.method==="Selected"?"the forecast":"the "+q.method.toLowerCase()+" forecast"} for {q.lead+q.review} days ({units(plan.period_demand)} units) and {units(plan.safety_stock)} spare units in case sales run high. Then we take away what you have. Reorder when stock falls below {units(plan.reorder_point)}.</p>
+          <p>We add up {q.method==="Selected"?"the forecast":"the "+q.method.toLowerCase()+" forecast"} for {q.lead+q.review} days ({units(plan.period_demand)} units) and {units(plan.safety_stock)} spare units in case sales run high. Then we take away what you have. Orders use the 16-day model, because its spare stock was tested on orders. Reorder when stock falls below {units(plan.reorder_point)}.</p>
         </details>
         {terms.order!==100 && <p>Current simulation uses {terms.order}% of the suggestion.</p>}
         {terms.event!=="Normal" && <p>Simulation event · {terms.event}. The chart shows the original forecast.</p>}
       </div>
-      <DemandChart key={JSON.stringify(q)} data={data} arrival={delivery}/>
+      {wanted && !longer ? <div className="demandCard"><p role="status">Loading the {wanted}-day forecast…</p></div> :
+        <DemandChart key={JSON.stringify(q)+shown.dates.length} data={shown} arrival={delivery}/>}
     </div>
     {result && <div className="lastRun"><strong>Last simulation</strong><span>{result.fill==null?"No demand":units(result.fill)+"% served"}</span><span>{whole(result.lost)} missed</span><span>{whole(result.stock)} left</span><button onClick={openResults}>View results <ArrowRight/></button></div>}
     {data.rolling && <details className="pastForecasts"><summary>How close have past forecasts been?</summary>
