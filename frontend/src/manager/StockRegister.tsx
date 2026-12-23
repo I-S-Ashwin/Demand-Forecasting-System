@@ -69,6 +69,6 @@ export default function StockRegister({stock,onChange,refresh,guest,busy}) {
         </tr>)}</tbody>
       </table></div>
     </details>}
-    <p>{first?"The planner uses estimated starting stock until you save a count.":"The planner uses this balance against the rolling 16-day forecast. Simulations never change the register."}</p>
+    <p>{first?"The planner uses estimated starting stock until you save a count.":"The planner uses this balance against the 16-day forecast. Simulations never change the register."}</p>
   </section><StockSync stock={stock} guest={guest} onChange={onChange} busy={busy||saving}/></>
 }

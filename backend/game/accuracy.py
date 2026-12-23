@@ -29,6 +29,8 @@ def save_snapshot(owner, q, output):
 
 
 def save_due():
+    if not rolling.live_dates():
+        return 0
     from forecast import Scenario, forecast
     today = rolling.tomorrow()-DAY
     fields = ("owner_id","store","family")

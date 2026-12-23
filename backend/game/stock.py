@@ -29,10 +29,10 @@ def entries(owner, key):
 
 
 def status(rows, key):
-    from .rolling import tomorrow
+    from .rolling import first_day
     recent = list(rows[:30])
     return JsonResponse(dict(
-        forecast_start=tomorrow().isoformat(),store=key.store, family=key.family,
+        forecast_start=first_day().isoformat(),store=key.store, family=key.family,
         balance=float(recent[0].balance) if recent else None,
         version=recent[0].version if recent else 0,
         entries=[dict(version=r.version, source=r.source, event_id=r.event_id, occurred_at=r.occurred_at, action=r.action, quantity=float(r.quantity),

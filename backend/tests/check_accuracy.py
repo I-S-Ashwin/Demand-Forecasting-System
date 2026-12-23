@@ -4,6 +4,7 @@ import math
 from datetime import date,datetime,timezone
 from unittest.mock import patch
 
+os.environ["LIVE_DATES"]="1"
 os.environ["DJANGO_SETTINGS_MODULE"]="config.settings"
 import django
 from django.conf import settings

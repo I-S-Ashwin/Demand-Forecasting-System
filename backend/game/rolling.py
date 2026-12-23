@@ -1,5 +1,6 @@
 """Build a private, dated model input for a single account and store family."""
-from datetime import timedelta, timezone
+import os
+from datetime import date, timedelta, timezone
 import pandas as pd
 from django.utils import timezone as clock
 
@@ -7,6 +8,14 @@ ECUADOR = timezone(timedelta(hours=-5))
 
 def tomorrow():
     return clock.now().astimezone(ECUADOR).date() + timedelta(days=1)
+
+def live_dates():
+    """Off by default: the app shows the dataset forecast. Set LIVE_DATES=1 to forecast from tomorrow."""
+    return os.getenv("LIVE_DATES") == "1"
+
+def first_day():
+    # The sales data ends on 15 August 2017.
+    return tomorrow() if live_dates() else date(2017, 8, 16)
 
 def session_owner(cookies):
     from django.http import HttpRequest

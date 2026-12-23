@@ -6,6 +6,7 @@ from unittest.mock import patch
 import django
 from django.conf import settings
 
+os.environ["LIVE_DATES"]="1"
 os.environ["DJANGO_SETTINGS_MODULE"]="config.settings"
 settings.DATABASES["default"]={"ENGINE":"django.db.backends.sqlite3","NAME":":memory:"}
 django.setup()
