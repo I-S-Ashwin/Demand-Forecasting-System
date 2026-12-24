@@ -139,6 +139,5 @@ We are DevX. Each of us looks after one part of the project. Ashwin has the larg
 ## Credits
 
 - Data: [Corporación Favorita Grocery Sales Forecasting](https://www.kaggle.com/competitions/favorita-grocery-sales-forecasting) on Kaggle, used under the competition rules. This is a student project with no link to the retailer.
-- Codex and Claude helped write the code, notebooks and documents. The landing page pictures were AI generated.
 - The narrator is a synthetic voice made with Kokoro ONNX.
 - 3D model and texture sources are listed in [blender/CREDITS.md](blender/CREDITS.md).
