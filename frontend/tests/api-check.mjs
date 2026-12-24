@@ -6,10 +6,11 @@ try {
   page.on('pageerror',error=>console.error(error))
   await page.goto(process.env.APP_URL || 'http://127.0.0.1:8002/')
   const docs = page.waitForEvent('popup')
-  await page.getByRole('button',{name:'APIs',exact:true}).click()
+  await page.getByRole('button',{name:'More',exact:true}).click()
+  await page.getByRole('link',{name:/API reference/}).click()
   const tab = await docs
   await tab.waitForSelector('.opblock')
-  assert.equal(await tab.locator('.opblock').count(),13)
+  assert.equal(await tab.locator('.opblock').count(),14)
   await tab.screenshot({path:'qa/api-viewer.jpg'})
   for(const route of ['/api/profile','/api/inventory','/api/forecast','/api/catalog','/api/accuracy','/api/regions','/api/report']){
     assert(await tab.locator('.opblock').filter({hasText:route}).count())
