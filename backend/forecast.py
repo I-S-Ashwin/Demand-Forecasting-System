@@ -6,12 +6,13 @@ import joblib
 import numpy as np
 import pandas as pd
 from fastapi import APIRouter, HTTPException, Request, Response
-from pydantic import BaseModel, Field, ConfigDict
-from typing import Literal
+from pydantic import BeforeValidator, BaseModel, Field, ConfigDict
+from typing import Annotated, Literal
 import logic as ml
 from impact import CASES, savings
 
 router = APIRouter(prefix="/api")
+Length = Annotated[Literal[16, 30, 60], BeforeValidator(int)]
 root = Path(__file__).parent
 advanced = root / "model_files/Favorita_Advanced"
 foundation = advanced / "00_Foundation/family_csv_work"
@@ -145,15 +146,31 @@ def live(one, flag, start=future):
 
 @router.post("/forecast")
 def predict(q: Scenario, request: Request, response: Response):
-    """Forecast tomorrow through day 16 in mainland Ecuador. Uses this session's sales and stock. Set archive=true for the original benchmark forecast."""
-    from game.rolling import session_owner
+    """Forecast 16 to 31 August 2017, the 16 days after the dataset ends. With LIVE_DATES=1 it starts tomorrow in Ecuador and uses this session's sales and stock."""
+    from game.rolling import live_dates, session_owner
     response.headers["Cache-Control"] = "private, no-store"
-    owner = session_owner(request.cookies) if request.cookies and not q.archive and q.mode!="Replay" else None
+    owner = session_owner(request.cookies) if live_dates() and request.cookies and not q.archive and q.mode!="Replay" else None
     output = forecast(q,owner)
     if owner:
         from game.accuracy import save_snapshot
         save_snapshot(owner,q,output)
     return output
+
+
+@router.get("/forecast.csv", summary="Download the full dataset forecast")
+def download_all(days: Length = 30):
+    """Daily forecasts from 16 August 2017 for all 54 stores and 33 families. 60 days gives 106,920 rows."""
+    names = {"store_nbr": "store", "Last week": "last_week", "Weekday mean": "weekday_mean"}
+    if days == 16:
+        table = upcoming.rename(columns={"Selected": "forecast", **names})
+    else:
+        table = pd.read_csv(root / f"model_files/long_forecast/forecast_{days}.csv.gz", parse_dates=["date"])
+        table = table.rename(columns={"LightGBM": "forecast", **names})
+    places = ml.stores.rename(columns=names)[["store", "city", "state"]]
+    table = table.merge(places, on="store", validate="many_to_one").sort_values(["store", "family", "date"])
+    table = table[["date", "store", "city", "state", "family", "forecast", "last_week", "weekday_mean"]]
+    return Response(table.to_csv(index=False, date_format="%Y-%m-%d", float_format="%.3f"), media_type="text/csv",
+                    headers={"Content-Disposition": f'attachment; filename="favorita-forecast-{days}-days.csv"'})
 
 
 @router.get("/accuracy",tags=["FastAPI · Forecasting"])
@@ -183,7 +200,8 @@ def forecast(q: Scenario, owner=None):
     frame = (replay if historic else upcoming).iloc[sl].copy()
     assert tuple(frame.iloc[0][key]) == pair
     one = sales.iloc[[i]].loc[:, sales.columns < start].copy()
-    rolling = not historic and not q.archive
+    from game.rolling import live_dates
+    rolling = live_dates() and not historic and not q.archive
     info = last = None
     if rolling:
         from game.rolling import tomorrow, inputs

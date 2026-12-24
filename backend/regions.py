@@ -75,15 +75,21 @@ def summarise(values, last_week, family=None):
     return dict(**total(rows), daily=values[keep].sum(axis=0).tolist(), states=states)
 
 
-@router.get("/regions", summary="Total the next 16 days by state and city")
-def regions(request: Request, response: Response, family: str | None = None):
+@router.get("/regions", summary="Total the forecast by state and city")
+def regions(request: Request, response: Response, family: str | None = None, days: fc.Length = 30):
     """Leave family out for all products. Change compares the forecast with repeating last week."""
-    from game.rolling import session_owner, tomorrow
+    from game.rolling import first_day, live_dates, session_owner
     if family is not None and family not in fc.families:
         raise HTTPException(422, "Choose a valid family.")
     response.headers["Cache-Control"] = "private, no-store"
-    start = pd.Timestamp(tomorrow())
-    owner = session_owner(request.cookies) if request.cookies else None
-    days = pd.date_range(start, periods=16)
-    return dict(family=family, dates=days.strftime("%Y-%m-%d").tolist(),
-                **summarise(*store_forecasts(start, owner), family))
+    start = pd.Timestamp(first_day())
+    if live_dates() or days == 16:
+        days = 16
+        owner = session_owner(request.cookies) if live_dates() and request.cookies else None
+        values, last_week = store_forecasts(start, owner)
+    else:
+        from longer import windows
+        values, last_week = windows[days]["future"]["LightGBM"], windows[days]["future"]["Last week"]
+    dates = pd.date_range(start, periods=days)
+    return dict(family=family, dates=dates.strftime("%Y-%m-%d").tolist(),
+                **summarise(values, last_week, family))

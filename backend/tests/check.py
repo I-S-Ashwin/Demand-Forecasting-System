@@ -6,7 +6,6 @@ from main import app
 from hashlib import sha256
 
 
-
 def code(path):
     """Only the code cells, so text in a notebook can still be edited."""
     cells = json.loads(path.read_text(encoding="utf-8"))["cells"]
