@@ -1,6 +1,7 @@
 import {useEffect,useState} from "react"
 import {api} from "../main"
 import {whole} from "./DemandChart"
+import {niceDay} from "./Chart"
 import "./regions.css"
 
 function Change({value}) {
@@ -10,7 +11,7 @@ function Change({value}) {
 }
 const count=(stores)=>stores.length+(stores.length===1?" store":" stores")
 
-export default function Regions({family}) {
+export default function Regions({family,days}) {
   const [data,setData]=useState<any>()
   const [failed,fail]=useState(false)
   const [attempt,retry]=useState(0)
@@ -18,14 +19,14 @@ export default function Regions({family}) {
     let closed=false
     setData(null)
     fail(false)
-    api("regions"+(family?"?"+new URLSearchParams({family}):""))
+    api("regions?"+new URLSearchParams({days:String(days),...(family?{family}:{})}))
       .then(x=>!closed && setData(x)).catch(()=>!closed && fail(true))
     return ()=>{closed=true}
-  },[family,attempt])
+  },[family,days,attempt])
   const top=data ? Math.max(1,...data.states.map(s=>s.units)) : 1
   return <section className="regions" aria-label="Sales by region">
     <div className="regionTop">
-      <div><h3>Expected sales by state</h3><p>Next 16 days. Select a state to see its cities.</p></div>
+      <div><h3>Expected sales by state</h3><p>{data ? niceDay(data.dates[0])+" to "+niceDay(data.dates[data.dates.length-1])+" "+data.dates[data.dates.length-1].slice(0,4)+". " : ""}Select a state to see its cities.</p></div>
     </div>
     {failed ? <p role="alert">Could not load regions. <button onClick={()=>retry(attempt+1)}>Retry</button></p> :
     !data ? <p role="status">Adding up all stores…</p> : <>

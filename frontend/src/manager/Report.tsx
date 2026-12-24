@@ -9,7 +9,7 @@ import "./report.css"
 export const tabs=["Overview","Model results","Sales history","Regions","Store orders"]
 const weekdays=["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"]
 const monthNames=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"]
-const testDates="31 July to 15 August 2017"
+const span=(dates:string[])=>niceDay(dates[0])+" to "+niceDay(dates[dates.length-1])+" "+dates[dates.length-1].slice(0,4)
 const sum=(a:number[])=>a.reduce((x,y)=>x+y,0)
 const nice=(name:string)=>(name.charAt(0)+name.slice(1).toLowerCase()).replace(/ i{1,3}$/,x=>x.toUpperCase())
 const signed=(v:number|null)=>v==null?"—":(v>0?"+":v<0?"−":"")+Math.abs(v).toFixed(1)+"%"
@@ -23,6 +23,13 @@ export function TabBar({tab,open}) {
   </div>
 }
 
+export function LengthPicker({days,setDays}) {
+  return <div className="lengths" role="group" aria-label="Forecast length">
+    {[30,60].map(n=><button key={n} aria-pressed={days===n} onClick={()=>setDays(n)}>{n} days</button>)}
+  </div>
+}
+const accuracy=(wape:number|null)=>wape==null?null:Math.max(0,100-wape)
+
 function Kpi({name,value,note,good=null}:any) {
   return <div className="kpi"><span>{name}</span><strong>{value}</strong>
     <small className={good==null?"":good?"good":"watch"}>{good==null?null:good?<CircleCheck/>:<CircleAlert/>}{note}</small></div>
@@ -32,7 +39,7 @@ const legend={top:0,left:0,itemWidth:18,itemHeight:8,textStyle:axis.text}
 const line=(name,data,color,extra={})=>({name,type:"line",data,symbol:"circle",symbolSize:7,showSymbol:false,
   lineStyle:{width:2.5,color},itemStyle:{color},...extra})
 
-function days(dates,rows,format,extra={}) {
+function daily(dates,rows,format,extra={}) {
   return {legend,grid:{left:52,right:18,top:36,bottom:26},
     tooltip:{trigger:"axis",valueFormatter:v=>v==null?"—":format(v)},
     xAxis:axis.category(dates.map(niceDay),{boundaryGap:false}),yAxis:axis.value(format),series:rows,...extra}
@@ -44,10 +51,10 @@ function bars(rows,format,{selected="",color=colour.LightGBM,left=130}={}) {
     yAxis:axis.category(list.map(r=>r.name),{axisLine:{show:false},axisLabel:{...axis.text,width:left-12,overflow:"truncate"}}),
     series:[{type:"bar",barMaxWidth:18,data:list.map(r=>({value:r.value,itemStyle:{borderRadius:[0,4,4,0],
       color:r.color||(selected && selected!==r.name?colour.quiet:color)}})),
-      label:{show:true,position:"right",color:"#17313a",fontSize:12,formatter:e=>format(e.value)}}]}
+      label:{show:true,position:"right",color:"#fff9eb",fontSize:12,formatter:e=>format(e.value)}}]}
 }
 
-export default function Report({tab,meta,reduced,start}) {
+export default function Report({tab,meta,reduced,start,days,setDays}) {
   const [pick,choose]=useState({state:"",store:"",family:""})
   const [data,setData]=useState<any>()
   const [busy,wait]=useState(true)
@@ -57,11 +64,12 @@ export default function Report({tab,meta,reduced,start}) {
     let closed=false
     wait(true);fail(false)
     const query=new URLSearchParams(Object.entries(pick).filter(([,v])=>v))
+    query.set("days",String(days))
     if(tab==="Regions"){query.delete("state");query.delete("store")}
-    api("report"+(query.size?"?"+query:"")).then(x=>{if(!closed){setData(x);wait(false)}})
+    api("report?"+query).then(x=>{if(!closed){setData(x);wait(false)}})
       .catch(()=>{if(!closed){fail(true);wait(false)}})
     return ()=>{closed=true}
-  },[pick,attempt,start,tab==="Regions"])
+  },[pick,attempt,start,days,tab==="Regions"])
   const filtered=Object.values(pick).some(Boolean)
   const shops=meta.stores.filter(s=>!pick.state || s.state===pick.state)
   const toggle=(key,value)=>choose(old=>({...old,[key]:old[key]===value?"":value,...(key==="state"?{store:""}:{})}))
@@ -69,16 +77,17 @@ export default function Report({tab,meta,reduced,start}) {
   const scope=place+" · "+(pick.family?nice(pick.family):"All products")
 
   function save() {
-    const rows=[["Product","Expected units, next 16 days","Units sold in test","WAPE %","Bias %","NWRMSLE","Better than last week %"],
+    const rows=[["Product","Expected units, "+span(data.upcoming.dates),"Units sold in test","WAPE %","Bias %","NWRMSLE","Better than last week %"],
       ...data.families.map(f=>[f.name,f.expected,f.sold,f.wape,f.bias,f.nwrmsle,f.better])]
     const a=document.createElement("a")
     a.href=URL.createObjectURL(new Blob([rows.map(r=>r.map(x=>x==null?"":'"'+x+'"').join(",")).join("\n")],{type:"text/csv"}))
-    a.download="forecast-report.csv"
+    a.download="forecast-report-"+data.days+"-days.csv"
     a.click()
     setTimeout(()=>URL.revokeObjectURL(a.href),1000)
   }
   return <div className="report">
     <div className="slicers">
+      {tab!=="Sales history" && !data?.upcoming.live && <LengthPicker days={days} setDays={setDays}/>}
       {tab!=="Regions" && <><label>State<select aria-label="State" value={pick.state} onChange={e=>choose({...pick,state:e.target.value,store:""})}>
         <option value="">All states</option>{[...new Set<string>(meta.stores.map(s=>s.state))].sort().map(s=><option key={s}>{s}</option>)}
       </select></label>
@@ -90,6 +99,7 @@ export default function Report({tab,meta,reduced,start}) {
       </select></label>
       <button disabled={!filtered} onClick={()=>choose({state:"",store:"",family:""})}><FilterX/>Clear filters</button>
       <button disabled={!data} onClick={save}><Download/>Export</button>
+      {data && !data.upcoming.live && <a className="fullForecast" href={"/api/forecast.csv?days="+data.days} download title="All stores, products and days"><Download/>Full forecast</a>}
       <button className="fullScreen" onClick={()=>document.fullscreenElement?document.exitFullscreen():document.querySelector(".storeDash")?.requestFullscreen()}><Expand/>Full screen</button>
     </div>
     {failed && <p role="alert" className="reportNotice">Could not load the report. <button onClick={()=>retry(attempt+1)}>Retry</button></p>}
@@ -99,8 +109,8 @@ export default function Report({tab,meta,reduced,start}) {
         {tab==="Overview" ? <Overview {...{data,pick,toggle,reduced}}/> :
           tab==="Model results" ? <Results {...{data,meta,pick,toggle,reduced,filtered}}/> :
           tab==="Sales history" ? <History {...{data,pick,toggle,reduced}}/> :
-          <div className="cards"><div className="regionCard"><Regions family={pick.family}/></div>
-            <Card span={5} title="All stores" note="Expected units for the next 16 days, and scores in the final test">
+          <div className="cards"><div className="regionCard"><Regions family={pick.family} days={days}/></div>
+            <Card span={5} title="All stores" note={"Expected units for "+span(data.upcoming.dates)+", and scores in the final test"}>
               <div className="cardTable stores" tabIndex={0}><table><thead><tr><th>Store</th><th>Expected</th><th>WAPE</th><th>Bias</th><th>Better than last week</th></tr></thead>
                 <tbody>{data.by_store.map(s=><tr key={s.name}><td>{s.name} · {meta.stores.find(x=>x.store_nbr===+s.name)?.city}</td><td>{short(s.expected)}</td>
                   <td>{percent(s.wape)}</td><td>{signed(s.bias)}</td><td>{s.better==null?"—":<span className={s.better>=0?"up":"down"}>{s.better>=0?"▲":"▼"} {Math.abs(s.better).toFixed(1)}%</span>}</td></tr>)}</tbody></table></div></Card></div>}
@@ -115,26 +125,27 @@ function Overview({data,pick,toggle,reduced}) {
   const peak=upcoming.forecast.indexOf(Math.max(...upcoming.forecast))
   const share=(rows)=>{const all=sum(rows.map(r=>r.expected));return all?100*rows[0].expected/all:0}
   const top=families.slice(0,10)
-  const next=useMemo(()=>days(upcoming.dates,[
-    line("Forecast",upcoming.forecast,colour.LightGBM,{areaStyle:{color:colour.LightGBM,opacity:.09},showSymbol:true,
-      markLine:upcoming.closed.includes(true)?{silent:true,symbol:"none",lineStyle:{color:"#80928c",type:"dashed"},
-        label:{formatter:"Stores closed",color:"#4d625c",position:"end",rotate:0,distance:-14,align:upcoming.closed.indexOf(true)>12?"right":"left",padding:[0,6]},data:[{xAxis:upcoming.closed.indexOf(true)}]}:undefined}),
+  const next=useMemo(()=>daily(upcoming.dates,[
+    line("Forecast",upcoming.forecast,colour.LightGBM,{areaStyle:{color:colour.LightGBM,opacity:.09},showSymbol:upcoming.dates.length<20,
+      markLine:upcoming.closed.includes(true)?{silent:true,symbol:"none",lineStyle:{color:"#8fb3a8",type:"dashed"},
+        label:{formatter:"Stores closed",color:"#bcd5cd",position:"end",rotate:0,distance:-14,align:upcoming.closed.indexOf(true)>12?"right":"left",padding:[0,6]},data:[{xAxis:upcoming.closed.indexOf(true)}]}:undefined}),
     line("Repeat last week",upcoming.last_week,colour["Last week"],{lineStyle:{width:2,type:"dashed",color:colour["Last week"]}})
   ],short),[data])
-  const checked=useMemo(()=>days(test.dates,[line("Actual sales",test.actual,colour.actual),
+  const checked=useMemo(()=>daily(test.dates,[line("Actual sales",test.actual,colour.actual),
     line("Our forecast",test.daily.LightGBM,colour.LightGBM,{lineStyle:{width:2.5,type:"dashed",color:colour.LightGBM}})],short),[data])
   const stateBars=useMemo(()=>bars(states.map(s=>({name:s.name,value:s.expected})),short,{selected:pick.state}),[data,pick.state])
   const productBars=useMemo(()=>bars(top.map(f=>({name:f.name,value:f.expected})),short,{selected:pick.family}),[data,pick.family])
   return <>
     <div className="kpis">
-      <Kpi name="Expected sales, next 16 days" value={short(total)} note={pace==null?"No sales last week":signed(pace)+" vs last week's pace"}/>
+      <Kpi name={"Expected sales, "+span(upcoming.dates)} value={short(total)} note={pace==null?"No sales last week":signed(pace)+" vs last week's pace"}/>
+      <Kpi name="Accuracy" value={percent(accuracy(ours.wape))} note={"100% minus WAPE, tested on "+upcoming.dates.length+" days"}/>
       <Kpi name="Better than repeating last week" value={percent(gain)} good={gain!=null && gain>=target} note={"Target "+target+"%"+(gain!=null && gain>=target?" · Met":" · Not met here")}/>
       <Kpi name="NWRMSLE (lower is better)" value={ours.nwrmsle.toFixed(4)} note={"Last week "+rule.nwrmsle.toFixed(4)}/>
       <Kpi name="WAPE (total error)" value={percent(ours.wape)} note={"Last week "+percent(rule.wape)}/>
       <Kpi name="Bias" value={signed(ours.bias)} note={ours.bias==null?"No sales in the test":ours.bias<0?"Forecasts a bit low":"Forecasts a bit high"}/>
     </div>
     <div className="cards">
-      <Card span={8} title="Expected sales for the next 16 days" note="Units per day, starting tomorrow"
+      <Card span={8} title={"Expected sales, "+span(upcoming.dates)} note={upcoming.live?"Units per day, starting tomorrow":"Units per day, for the "+upcoming.dates.length+" days after the dataset ends"}
         table={[["Date","Forecast","Repeat last week"],...upcoming.dates.map((d,i)=>[niceDay(d),whole(upcoming.forecast[i]),whole(upcoming.last_week[i])])]}>
         <Chart reduced={reduced} height={285} option={next} label={"Forecast for 16 days, "+whole(total)+" units in total"}/></Card>
       <Card title="Key points">
@@ -146,29 +157,40 @@ function Overview({data,pick,toggle,reduced}) {
           {ours.bias!=null && Math.abs(ours.bias)>=1 && <li>It forecast <b>{Math.abs(ours.bias).toFixed(1)}% too {ours.bias<0?"little":"much"}</b> in total{ours.bias<0?", so keep some spare stock":""}.</li>}
           {upcoming.closed.includes(true) && <li>Stores are closed on <b>25 December</b>, and New Year's Day is usually very quiet.</li>}
         </ul>
-        <p className="fineNote">No current sales are connected, so the next 16 days are based on past sales, unless you record your own under Inventory.</p>
+        <p className="fineNote">{upcoming.live?"No current sales are connected, so these days are based on past sales, unless you record your own under Inventory.":
+          "The dataset ends on 15 August 2017. Actual sales after that were never published, so we check the model on "+span(test.dates)+" instead."}</p>
       </Card>
+      {data.lengths.length>1 && <Lengths data={data}/>}
       <Card title="Expected sales by state" note="Click a bar to filter" table={[["State","Units"],...states.map(s=>[s.name,whole(s.expected)])]}>
         <Chart reduced={reduced} height={350} option={stateBars} label="Expected sales by state" onPick={n=>toggle("state",n)}/></Card>
       <Card title="Top 10 products" note="Click a bar to filter" table={[["Product","Units"],...families.map(f=>[f.name,whole(f.expected)])]}>
         <Chart reduced={reduced} height={350} option={productBars} label="Expected sales of the ten biggest products" onPick={n=>toggle("family",n)}/></Card>
-      <Card title="Did the forecast match real sales?" note={"Final test, "+testDates}
+      <Card span={12} title="Did the forecast match real sales?" note={"Final test, "+span(test.dates)}
         table={[["Date","Actual","Forecast"],...test.dates.map((d,i)=>[niceDay(d),whole(test.actual[i]),whole(test.daily.LightGBM[i])])]}>
         <Chart reduced={reduced} height={350} option={checked} label="Actual sales against our forecast in the final test"/></Card>
     </div>
   </>
 }
 
+// The same scores for each forecast length, so a longer forecast can be judged fairly.
+function Lengths({data}) {
+  return <Card title="Accuracy by forecast length" note="Each length has its own model and test">
+    <div className="cardTable"><table><thead><tr><th>Length</th><th>Accuracy</th><th>NWRMSLE</th><th>vs last week</th></tr></thead>
+      <tbody>{data.lengths.filter(r=>r.days>16).map(r=><tr key={r.days} className={r.days===data.days?"on":""}><td>{r.days} days</td><td>{percent(accuracy(r.wape))}</td>
+        <td>{r.nwrmsle.toFixed(4)}</td><td>{r.better.last==null?"—":<span className={r.better.last>=0?"up":"down"}>{r.better.last>=0?"▲":"▼"} {Math.abs(r.better.last).toFixed(1)}%</span>}</td></tr>)}</tbody></table></div>
+    <p className="fineNote">The test periods differ, so small gaps between lengths don't mean much.</p></Card>
+}
+
 function Results({data,meta,pick,toggle,reduced,filtered}) {
   const {test,families,target}=data
   const names=["LightGBM","Weekday mean","Last week"]
   const ours=test.scores.LightGBM, last=test.better["Last week"], mean=test.better["Weekday mean"]
-  const daily=useMemo(()=>days(test.dates,[line("Actual sales",test.actual,colour.actual,{lineStyle:{width:3,color:colour.actual},showSymbol:true}),
+  const compared=useMemo(()=>daily(test.dates,[line("Actual sales",test.actual,colour.actual,{lineStyle:{width:3,color:colour.actual},showSymbol:test.dates.length<20}),
     ...names.map(n=>line(n,test.daily[n],colour[n],{lineStyle:{width:2,color:colour[n],type:n==="LightGBM"?"solid":n==="Last week"?"dashed":"dotted"}}))],short),[data])
   const score=useMemo(()=>bars(names.map(n=>({name:n,value:test.scores[n].nwrmsle,color:colour[n]})),v=>v.toFixed(4),{left:112}),[data])
-  const error=useMemo(()=>days(test.dates,names.map(n=>line(n,test.error[n],colour[n],{lineStyle:{width:2.5,color:colour[n],type:n==="LightGBM"?"solid":n==="Last week"?"dashed":"dotted"}})),v=>v.toFixed(0)+"%"),[data])
-  const all=useMemo(()=>[...meta.validation].sort((a,b)=>a.NWRMSLE-b.NWRMSLE).map(r=>({name:r.Method==="Boosted trees"?"LightGBM":r.Method,value:r.NWRMSLE,
-    color:r.Method==="Boosted trees"?colour.LightGBM:colour.quiet})),[meta])
+  const error=useMemo(()=>daily(test.dates,names.map(n=>line(n,test.error[n],colour[n],{lineStyle:{width:2.5,color:colour[n],type:n==="LightGBM"?"solid":n==="Last week"?"dashed":"dotted"}})),v=>v.toFixed(0)+"%"),[data])
+  const all=useMemo(()=>[...data.validation].sort((a,b)=>a.NWRMSLE-b.NWRMSLE).map(r=>({name:r.Method==="Boosted trees"?"LightGBM":r.Method,value:r.NWRMSLE,
+    color:["Boosted trees","LightGBM"].includes(r.Method)?colour.LightGBM:colour.quiet})),[data])
   const methods=useMemo(()=>bars(all,v=>v.toFixed(4),{left:112}),[all])
   const used=useMemo(()=>{
     return data.importance.slice(0,8).map(([n,value])=>({name:inputs[n]||n[0].toUpperCase()+n.slice(1).replaceAll("_"," "),value}))
@@ -185,6 +207,7 @@ function Results({data,meta,pick,toggle,reduced,filtered}) {
   const longest=Math.max(1,...families.map(f=>f.sold))
   return <>
     <div className="kpis">
+      <Kpi name="Accuracy" value={percent(accuracy(ours.wape))} note={"100% minus WAPE, "+test.dates.length+" test days"}/>
       <Kpi name="Better than repeating last week" value={percent(last)} good={last!=null && last>=target} note={"Target "+target+"%"+(last!=null && last>=target?" · Met":" · Not met here")}/>
       <Kpi name="Better than the weekday mean" value={percent(mean)} note="A harder rule to beat"/>
       <Kpi name="NWRMSLE (lower is better)" value={ours.nwrmsle.toFixed(4)} note={"Weekday mean "+test.scores["Weekday mean"].nwrmsle.toFixed(4)}/>
@@ -192,20 +215,21 @@ function Results({data,meta,pick,toggle,reduced,filtered}) {
       <Kpi name="Bias" value={signed(ours.bias)} note={"Weekday mean "+signed(test.scores["Weekday mean"].bias)}/>
     </div>
     <div className="cards">
-      <Card span={8} title="Final test: forecasts against real sales" note={"Units per day, "+testDates}
+      <Card span={8} title="Final test: forecasts against real sales" note={"Units per day, "+span(test.dates)}
         table={[["Date","Actual",...names],...test.dates.map((d,i)=>[niceDay(d),whole(test.actual[i]),...names.map(n=>whole(test.daily[n][i]))])]}>
-        <Chart reduced={reduced} height={300} option={daily} label="Daily sales and three forecasts in the final test"/></Card>
+        <Chart reduced={reduced} height={300} option={compared} label="Daily sales and three forecasts in the final test"/></Card>
       <Card title="Final test score" note="NWRMSLE, lower is better"
         table={[["Method","NWRMSLE","WAPE","Bias"],...names.map(n=>[n,test.scores[n].nwrmsle.toFixed(4),percent(test.scores[n].wape),signed(test.scores[n].bias)])]}>
         <Chart reduced={reduced} height={150} option={score} label="Final test score of three methods"/>
         <p className="fineNote">LightGBM is our model. The weekday mean is the average of the last four matching weekdays.</p>
-        <p className="fineNote">We had looked at this test period in earlier versions, so the result still needs a check on new sales.</p></Card>
-      <Card span={6} title="Error on each test day" note="WAPE, lower is better. 31 July is 1 day ahead, 15 August is 16"
+        <p className="fineNote">We had looked at part of this period in earlier versions, so the result still needs a check on new sales.</p></Card>
+      <Card span={6} title="Error on each test day" note={"WAPE, lower is better. The last day is "+test.dates.length+" days ahead"}
         table={[["Date",...names],...test.dates.map((d,i)=>[niceDay(d),...names.map(n=>percent(test.error[n][i]))])]}>
         <Chart reduced={reduced} height={300} option={error} label="Error per test day for three methods"/></Card>
-      <Card span={6} tag={wide} title="How we chose the model" note="NWRMSLE of 12 methods, 13 June to 30 July 2017"
+      <Card span={6} tag={wide} title="How we chose the model" note={"NWRMSLE of "+all.length+" methods, "+data.checked}
         table={[["Method","NWRMSLE"],...all.map(r=>[r.name,r.value.toFixed(4)])]}>
-        <Chart reduced={reduced} height={300} option={methods} label="Validation score of 12 methods. LightGBM is best."/></Card>
+        <Chart reduced={reduced} height={300} option={methods} label={"Validation score of "+all.length+" methods. "+all[0].name+" is best."}/></Card>
+      {data.lengths.length>1 && <Lengths data={data}/>}
       <Card span={8} title="Results by product" note="Final test. Click a product to filter. Scores for products that rarely sell can look extreme">
         <div className="cardTable tall" tabIndex={0}><table className="matrix"><thead><tr><th>Product</th><th>Units sold</th><th>WAPE</th><th>Bias</th><th>Better than last week</th></tr></thead>
           <tbody>{[...families].sort((a,b)=>b.sold-a.sold).map(f=><tr key={f.name} className={pick.family===f.name?"on":""}>
@@ -215,10 +239,10 @@ function Results({data,meta,pick,toggle,reduced,filtered}) {
       <Card tag={wide} title="What the model looks at" note="How much each input improves the model, top 8"
         table={[["Input","Share"],...used.map(r=>[r.name,percent(r.value)])]}>
         <Chart reduced={reduced} height={340} option={usedBars} label="Inputs the model uses most often"/></Card>
-      <Card span={6} tag="All stores, simulated" title="Demand served with spare stock" note="7 days of stock at the start, delivery after 7 days"
+      <Card tag="Simulated" title="Demand served with spare stock" note="All stores, 16-day test, delivery after 7 days"
         table={[["Spare stock",...plans.map(p=>p[0])],...buffers.map((b,i)=>[b?100*b+"%":"None",...plans.map(p=>percent(served(p[1])[i],2))])]}>
         <Chart reduced={reduced} height={290} option={fill} label="Share of demand served for each level of spare stock"/></Card>
-      <Card span={6} tag="Assumed costs" title="What it could save" note="All stores, one 14-day cycle. The data has no prices">
+      <Card tag="Assumed costs" title="What it could save" note="All stores, one 14-day cycle. The data has no prices">
         <div className="cardTable"><table><thead><tr><th>Compared with</th><th>Low</th><th>Medium</th><th>High</th></tr></thead>
           <tbody>{meta.costs.savings.map(r=><tr key={r["Compared with"]}><td>{r["Compared with"]}</td>{["Low","Medium","High"].map(k=><td key={k}>{(r[k]<0?"−$":"$")+whole(Math.abs(r[k]))}</td>)}</tr>)}
           <tr><td>Cost of a missed sale</td>{["Low","Medium","High"].map(k=><td key={k}>${meta.costs.cases[k].missed.toFixed(2)}</td>)}</tr>
@@ -240,13 +264,13 @@ function History({data,pick,toggle,reduced}) {
   const week=useMemo(()=>({grid:{left:52,right:12,top:22,bottom:26},tooltip:{trigger:"item",valueFormatter:short},
     xAxis:axis.category(weekdays.map(d=>d.slice(0,3))),yAxis:axis.value(short),
     series:[{type:"bar",barMaxWidth:34,data:weekday.map((v,i)=>({value:v,itemStyle:{borderRadius:[4,4,0,0],color:i===best?colour.LightGBM:colour.quiet}})),
-      label:{show:true,position:"top",color:"#17313a",fontSize:12,formatter:e=>short(e.value)}}]}),[data])
+      label:{show:true,position:"top",color:"#fff9eb",fontSize:12,formatter:e=>short(e.value)}}]}),[data])
   const years=[...new Set<string>(months.map(m=>m.slice(0,4)))]
   const heat=useMemo(()=>({grid:{left:44,right:12,top:8,bottom:62},tooltip:{formatter:e=>label(months[e.data[3]])+"<br/><b>"+short(e.data[2])+"</b> units"},
     xAxis:axis.category(monthNames,{axisLine:{show:false}}),yAxis:axis.category(years,{inverse:true,axisLine:{show:false}}),
     visualMap:{dimension:2,min:Math.min(...units),max:Math.max(...units,1),orient:"horizontal",left:"center",bottom:0,itemHeight:150,itemWidth:12,calculable:false,
-      text:["More","Less"],textStyle:axis.text,formatter:short,inRange:{color:["#e4f3ee","#7cc4b0","#0b8a6a","#064b3b"]}},
-    series:[{type:"heatmap",itemStyle:{borderColor:"#fff",borderWidth:2,borderRadius:3},data:months.map((m,i)=>[+m.slice(5)-1,years.indexOf(m.slice(0,4)),units[i],i])}]}),[data])
+      text:["More","Less"],textStyle:axis.text,formatter:short,inRange:{color:["#0d4a40","#17755f","#2fae86","#a9f0d0"]}},
+    series:[{type:"heatmap",itemStyle:{borderColor:"#073b34",borderWidth:2,borderRadius:3},data:months.map((m,i)=>[+m.slice(5)-1,years.indexOf(m.slice(0,4)),units[i],i])}]}),[data])
   const mix=useMemo(()=>bars(families.slice(0,10).map(f=>({name:f.name,value:all?100*f.last_year/all:0})),v=>v.toFixed(1)+"%",{selected:pick.family}),[data,pick.family])
   return <>
     <div className="kpis">
@@ -261,7 +285,7 @@ function History({data,pick,toggle,reduced}) {
         <Chart reduced={reduced} height={300} option={trend} label="Units sold per month"/></Card>
       <Card title="Average day of the week" note="Last 52 weeks" table={[["Weekday","Units per day"],...weekdays.map((d,i)=>[d,whole(weekday[i])])]}>
         <Chart reduced={reduced} height={300} option={week} label={"Average sales per weekday. "+weekdays[best]+" is the busiest."}/></Card>
-      <Card span={7} title="Which months sell most?" note="Darker means more units">
+      <Card span={7} title="Which months sell most?" note="Brighter means more units">
         <Chart reduced={reduced} height={310} option={heat} label="Units sold for each month and year"/></Card>
       <Card span={5} title="Top 10 products" note="Share of units, last 52 weeks. Click to filter" table={[["Product","Units"],...families.map(f=>[f.name,whole(f.last_year)])]}>
         <Chart reduced={reduced} height={310} option={mix} label="Share of units for the ten biggest products" onPick={n=>toggle("family",n)}/></Card>

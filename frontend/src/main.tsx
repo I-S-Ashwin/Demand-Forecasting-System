@@ -23,7 +23,6 @@ import {
   Store,
   BookOpen,
   Lock,
-  Menu,
   MoveLeft,
   MonitorPlay,
 } from "lucide-react";
@@ -141,8 +140,7 @@ function App() {
     );
   const [look, wear] = useState(presets[0]),
     [error, fail] = useState(""),
-    [notice, notify] = useState(""),
-    [menu, toggle] = useState(false);
+    [notice, notify] = useState("");
   const [q, Q] = useState<any>(scenario),
     [t, T] = useState(terms),
     [guide, G] = useState(-1),
@@ -195,7 +193,6 @@ function App() {
     const esc = (e) => {
       if (e.key === "Escape") {
         show("");
-        toggle(false);
         if (movie) go("play");
       }
     };
@@ -204,7 +201,6 @@ function App() {
   }, [movie]);
   useEffect(() => {
     function restore() {
-      toggle(false);
       show("");
       G(-1);
       setPage(currentView());
@@ -215,7 +211,6 @@ function App() {
   }, []);
   function go(to) {
     fail("");
-    toggle(false);
     show("");
     tone(448, 0.09, 0.014);
     if (
@@ -252,36 +247,11 @@ function App() {
   return (
     <>
       {!movie && page !== "Tutorial" && (
-        <header className={home ? "transparent" : lab ? "workspaceHeader" : ""}>
+        <header className={"workspaceHeader"+(home ? " transparent" : "")}>
           <button className="brand" aria-label="Favorita World home" onClick={() => go("Home")}>
             <Brand />
           </button>
-          {lab ? <ManagerNav page={page} active={active} go={to=>{G(-1);go(to)}}/> :
-          <nav className={menu ? "open" : ""}>
-            {[
-              ["Home", "Home"],
-              ["Tutorial", "Tutorial"],
-              [active ? "Resume" : "World", active ? "play" : "Character"],
-              ["Dashboard", "Dashboard"],
-              ["Forecast lab", "Forecast lab"],
-              ["Achievements", "Achievements"],
-            ].map(([label, to]) => (
-              <button
-                className={
-                  page === to
-                    ? "selected"
-                    : ""
-                }
-                key={label}
-                onClick={() => go(to)}
-              >
-                {label}
-              </button>
-            ))}
-            <button onClick={() => window.open("/docs", "_blank", "noopener")}>
-              APIs
-            </button>
-          </nav>}
+          <ManagerNav page={page} active={active} go={to=>{if(to!=="Guide")G(-1);go(to)}}/>
           <div className="tools">
             <button
               title={audio ? "Mute" : "Enable sound"}
@@ -301,9 +271,6 @@ function App() {
               {profile.name}
               <ChevronDown size={15} />
             </button>
-            {!lab && <button className="hamb" aria-expanded={menu} title="Menu" onClick={() => toggle(!menu)}>
-              <Menu />
-            </button>}
           </div>
         </header>
       )}

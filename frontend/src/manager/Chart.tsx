@@ -8,8 +8,8 @@ import {ChartColumn,Table2} from "lucide-react"
 charts.use([BarChart,HeatmapChart,LineChart,GridComponent,LegendComponent,MarkLineComponent,TooltipComponent,VisualMapComponent,CanvasRenderer])
 
 // Every method keeps its colour on all pages.
-export const colour={LightGBM:"#0b8a6a","Last week":"#d9682b","Weekday mean":"#2f6fc4",actual:"#17313a",quiet:"#b9c6c2"}
-const ink="#4d625c"
+export const colour={LightGBM:"#22b07f","Last week":"#e07a35","Weekday mean":"#6a9df5",actual:"#fff9eb",quiet:"#4f7f73"}
+const ink="#bcd5cd"
 
 export const short=(v:number)=>Math.abs(v)>=1e9 ? (v/1e9).toFixed(2)+"B" : Math.abs(v)>=1e6 ? parseFloat((v/1e6).toFixed(v<1e7?2:1))+"M" : Math.abs(v)>=1e4 ? Math.round(v/1e3)+"K" :
   Math.abs(v)>=1e3 ? (v/1e3).toFixed(1)+"K" : String(Math.round(v*10)/10)
@@ -18,9 +18,9 @@ export const niceDay=(iso:string)=>new Date(iso+"T12:00:00").toLocaleDateString(
 
 export const axis={
   text:{color:ink,fontSize:12,fontFamily:"Manrope Variable"},
-  category:(data,extra={})=>({type:"category",data,axisTick:{show:false},axisLine:{lineStyle:{color:"#c9d5d1"}},
+  category:(data,extra={})=>({type:"category",data,axisTick:{show:false},axisLine:{lineStyle:{color:"#3b6d62"}},
     axisLabel:{color:ink,fontSize:12,fontFamily:"Manrope Variable"},...extra}),
-  value:(format,extra={})=>({type:"value",splitNumber:4,splitLine:{lineStyle:{color:"#e6ecea"}},
+  value:(format,extra={})=>({type:"value",splitNumber:4,splitLine:{lineStyle:{color:"#14493f"}},
     axisLabel:{color:ink,fontSize:12,fontFamily:"Manrope Variable",formatter:format},...extra}),
 }
 
@@ -41,7 +41,7 @@ export function Chart({option,label,height=270,onPick=null,reduced=false}) {
       animation:!reduced,animationDuration:350,
       textStyle:{fontFamily:"Manrope Variable"},
       ...option,
-      tooltip:{confine:true,backgroundColor:"#fff",borderColor:"#c9d5d1",textStyle:{color:"#17313a",fontSize:13},...option.tooltip},
+      tooltip:{confine:true,backgroundColor:"#02211d",borderColor:"#3b6d62",textStyle:{color:"#fff9eb",fontSize:13},...option.tooltip},
     },true)
   },[option,reduced])
   return <div ref={box} role="img" aria-label={label} style={{height,cursor:onPick?"pointer":undefined}}/>

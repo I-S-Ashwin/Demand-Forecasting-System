@@ -3,7 +3,7 @@ import Benchmark from "./manager/Benchmark";
 import CostRange from "./manager/CostRange";
 import StockRegister, {withStock} from "./manager/StockRegister";
 import Dashboard from "./manager/Dashboard";
-import Report, {TabBar} from "./manager/Report";
+import Report, {LengthPicker,TabBar} from "./manager/Report";
 import Artwork from "./Artwork";
 import { useState, useEffect, useRef } from "react";
 import * as charts from "echarts/core";
@@ -168,9 +168,25 @@ export default function Lab({
     [err, E] = useState(""),
     [loading, L] = useState(true);
   const [tab, openTab] = useState("Overview");
+  const [days, setDays] = useState(30);
+  const [longer, setLonger] = useState<any>();
   const report = page==="Dashboard" && tab!=="Store orders";
   const replay = q.mode === "Replay";
   const d = baseForecast && withStock(baseForecast, replay ? null : stock);
+  // Store orders shows the 30 or 60-day forecast unless the inputs were changed.
+  const wanted = page==="Dashboard" && !report && !replay && !q.change && baseForecast && !baseForecast.rolling ? days : 0;
+  useEffect(()=>{
+    setLonger(null)
+    if(!wanted) return
+    let closed=false
+    api("report?"+new URLSearchParams({store:String(q.store),family:q.family,days:String(wanted)})).then(x=>{
+      if(closed) return
+      const {dates,forecast,last_week,weekday_mean}=x.upcoming
+      setLonger({iso_dates:dates,dates:dates.map(day=>new Date(day+"T12:00:00").toLocaleDateString("en-GB",{day:"2-digit",month:"short"})),
+        series:{Selected:forecast,"Last week":last_week,"Weekday mean":weekday_mean},score:x.test.scores.LightGBM})
+    }).catch(e=>!closed && E(e.message))
+    return ()=>{closed=true}
+  },[wanted,q.store,q.family,retry])
   useEffect(()=>{
     if(!stock || replay || loading || busy || !["Dashboard","Inventory","Forecast lab","Patterns","Monitor"].includes(page)) return
     let cancelled=false
@@ -338,16 +354,17 @@ export default function Lab({
     requestAnimationFrame(()=>document.getElementById("results")?.scrollIntoView({block:"start"}));
   }
   function download() {
-    const cols = Object.keys(d.series);
+    const source = longer || d;
+    const cols = Object.keys(source.series);
     const csv = [
       "Date," + cols.join(","),
-      ...d.dates.map((date, i) =>
-        [d.iso_dates[i], ...cols.map((k) => d.series[k][i])].join(","),
+      ...source.dates.map((date, i) =>
+        [source.iso_dates[i], ...cols.map((k) => source.series[k][i])].join(","),
       ),
     ].join("\n");
     const a = document.createElement("a");
     a.href = URL.createObjectURL(new Blob([csv], { type: "text/csv" }));
-    a.download = q.mode + "-" + q.store + "-" + q.family + ".csv";
+    a.download = (replay ? "replay-" : "forecast-" + source.dates.length + "-days-store-") + q.store + "-" + q.family + ".csv";
     a.click();
     setTimeout(() => URL.revokeObjectURL(a.href), 1000);
   }
@@ -380,7 +397,8 @@ export default function Lab({
             Patterns:"Demand patterns", Impact:"Forecast accuracy", Monitor:"Model status"})[page] || page}</h2>
           <p>{report ? "Favorita stores in Ecuador · 54 stores, 33 product groups" : page==="History" ? "Your last 30 simulated orders" : page==="Monitor" ? "Forecast service and training data" :
             page==="Impact" ? "Historical benchmark · 31 Jul – 15 Aug 2017" :
-            replay ? "Historical replay · 31 Jul – 15 Aug 2017" : d?.iso_dates ? "16-day forecast · "+d.iso_dates[0]+" – "+d.iso_dates[15] : "16-day forecast"}</p>
+            replay ? "Historical replay · 31 Jul – 15 Aug 2017" : longer ? longer.dates.length+"-day forecast · "+longer.iso_dates[0]+" – "+longer.iso_dates.at(-1)+" · accuracy in the test "+Math.max(0,100-longer.score.wape).toFixed(1)+"%" :
+            d?.iso_dates ? "16-day forecast · "+d.iso_dates[0]+" – "+d.iso_dates[15] : "16-day forecast"}</p>
         </div>
         <div className="workActions">
           {!report && ["Dashboard","Forecast lab","Inventory","Patterns"].includes(page) &&
@@ -399,11 +417,12 @@ export default function Lab({
       ) : !meta || (!d && !report) ? (
         <p>Loading sales and model…</p>
       ) : report ? (
-        <Report tab={tab} meta={meta} reduced={reduced} start={baseForecast?.iso_dates[0]+"-"+(stock?.version ?? "")}/>
+        <Report tab={tab} meta={meta} reduced={reduced} days={days} setDays={setDays} start={baseForecast?.iso_dates[0]+"-"+(stock?.version ?? "")}/>
       ) : (
         <>
           {["Dashboard", "Forecast lab", "Inventory", "Patterns"].includes(page) && (
             <>
+              {wanted>0 && <LengthPicker days={days} setDays={setDays}/>}
               <div className="filters workFilters" inert={busy}>
                 <label>
                   Store
@@ -439,7 +458,7 @@ export default function Lab({
                     <option value="Replay">Replay</option>
                   </select>
                 </label>
-                {page==="Dashboard" ? <div className="modeNote">{replay?"Compare predictions with recorded sales.":d.recorded?"Using recorded stock for the next 16 days.":"Stock is estimated. Enter a count in Inventory."}{q.change!==0 && " · Adjusted "+q.change+"%"}</div> :
+                {page==="Dashboard" ? <div className="modeNote">{replay?"Compare predictions with recorded sales.":d.recorded?"Using recorded stock for these 16 days.":"Stock is estimated. Enter a count in Inventory."}{q.change!==0 && " · Adjusted "+q.change+"%"}</div> :
                 !replay && input("Last 7 days · % change", "change", -100, 200)}
               </div>
               {page!=="Dashboard" && <p>
@@ -447,7 +466,8 @@ export default function Lab({
                   ? "Recalculating…"
                   : replay
                     ? "Archived predictions made before the replay period. Actual sales are available."
-                    : "Next 16 days from tomorrow in mainland Ecuador. Stock updates the recommended order."}
+                    : d?.rolling ? "Next 16 days from tomorrow in mainland Ecuador. Stock updates the recommended order."
+                      : "The 16 days after the dataset ends. No actual sales were published for them. Choose Replay to compare with real sales."}
               </p>}
             </>
           )}
@@ -460,7 +480,7 @@ export default function Lab({
             </p>}
           {loading && page==="Dashboard" && <p role="status">Updating forecast…</p>}
           <div className={loading ? "muted" : ""} inert={loading}>
-            {page==="Dashboard" && !loading && <Dashboard data={d} q={q} terms={t} go={go} result={result} openResults={openResults}/>}
+            {page==="Dashboard" && !loading && <Dashboard data={d} longer={longer} wanted={wanted} q={q} terms={t} go={go} result={result} openResults={openResults}/>}
             {page === "Forecast lab" && (
               <>
                 <Stats
