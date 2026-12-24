@@ -10,7 +10,13 @@ The project includes the converted mesh data, textures and lighting needed for o
 
 ## Regeneration
 
-With Blender 5.2, run `blender -b --factory-startup --python-exit-code 1 -P blender/build.py` and then the same with `blender/cast.py` from the project folder. Run `npm run build` in `frontend` afterwards. The following preparation steps are optional.
+With Blender 5.2, run `blender -b --factory-startup --python-exit-code 1 -P blender/build.py` and then the same with `blender/cast.py` from the project folder. Then compress `quito.glb` and `crew.glb` in `frontend/public` (from 52 MB to 8 MB), and run `npm run build` in `frontend`:
+
+```powershell
+npx @gltf-transform/cli@4.5.1 optimize in.glb out.glb --compress draco --simplify false --instance false --flatten false --join false --palette false --prune false --texture-compress webp --texture-size 4096
+```
+
+The app opens these files with the Draco decoder from three.js (Apache 2.0), in `frontend/public/draco`. The following preparation steps are optional.
 
 To regenerate the geometry inputs with Python, NumPy and Pillow, put base.obj and the system asset ZIP renamed to system.zip in a separate working directory. Save the MPFB files caucasian-female-young.target.gz and caucasian-male-young.target.gz there as female.gz and male.gz. From that folder run prepare_faces.py by absolute path. The output goes beside the script.
 

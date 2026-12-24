@@ -9,6 +9,7 @@ import { RenderPass } from "three/addons/postprocessing/RenderPass.js";
 import { OutputPass } from "three/addons/postprocessing/OutputPass.js";
 import { UnrealBloomPass } from "three/addons/postprocessing/UnrealBloomPass.js";
 import { BokehPass } from "three/addons/postprocessing/BokehPass.js";
+import { DRACOLoader } from "three/addons/loaders/DRACOLoader.js";
 import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
 import { tone, narrate, stopNarration } from "./audio";
 import {
@@ -45,7 +46,8 @@ const destinations = [
   ["Office", -14, -1.8],
   ["Dispatch", 25, -1.8],
 ] as const;
-const cache = new GLTFLoader();
+// The models are compressed with Draco. The decoder files are in public/draco.
+const cache = new GLTFLoader().setDRACOLoader(new DRACOLoader().setDecoderPath("/draco/"));
 let market, person;
 function load(preview, movie) {
   person ??= cache.loadAsync("/crew.glb");
