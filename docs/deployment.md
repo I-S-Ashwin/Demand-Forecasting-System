@@ -46,6 +46,8 @@ py -3.13 -c "import secrets; print(secrets.token_urlsafe(48))"
 
 ## 4. Turn on the daily forecast
 
+Only needed for current dates. Add `LIVE_DATES` = `1` to the environment variables in Render first. Without it the app shows the dataset forecast and this job has nothing to save.
+
 In GitHub, open Settings > Secrets and variables > Actions:
 
 - Add a secret `DAILY_TOKEN` with the same token.

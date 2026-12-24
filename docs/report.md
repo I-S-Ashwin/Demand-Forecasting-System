@@ -2,7 +2,7 @@
 
 ## Summary
 
-We forecast daily sales for 54 stores and 33 product families, 16 days ahead, and turn the forecast into a suggested order.
+We forecast daily sales for 54 stores and 33 product families, 16, 30 and 60 days ahead, and turn the forecast into a suggested order.
 
 We recommend a pilot in a few stores, with the LightGBM forecast shown next to the weekday mean. The model beats repeating last week by 20.5%, which is more than the 10% target. Against the weekday mean the gain is smaller (7.6%), and with our assumed costs the two are about equal. A pilot with real stock and prices would show whether the model saves money.
 
@@ -47,6 +47,17 @@ Three validation windows (starting 13 June, 29 June and 15 July 2017) were used 
 | Different model per pattern | 0.479841 | 17.13% | -5.51% |
 
 We had looked at this test period in earlier versions, so the result needs to be confirmed on new sales. `backend/tools/kaggle_file.py` prepares a file for Kaggle's Store Sales competition, which covers 16 to 31 August. We have not submitted it yet.
+
+### 30 and 60 days
+
+Managers plan further than 16 days, so we trained a separate model for each length and tested it on the last 30 or 60 days of real sales.
+
+| Length | Test period | Our NWRMSLE | Last week | Weekday mean | Our WAPE | Our bias |
+|---|---|---:|---:|---:|---:|---:|
+| 30 days | 17 July to 15 August 2017 | 0.4660 | 0.5718 | 0.4953 | 16.47% | -4.99% |
+| 60 days | 17 June to 15 August 2017 | 0.4509 | 0.5463 | 0.4671 | 16.33% | -4.40% |
+
+They beat last week by 18.5% and 17.5%. The lead over the weekday mean gets smaller with a longer forecast (5.9% and 3.5%), and for 30 days the weekday mean has a slightly lower WAPE (16.32%). In the 60-day test the weekly error stays between about 14% and 19%.
 
 ### Fixing the low forecasts
 

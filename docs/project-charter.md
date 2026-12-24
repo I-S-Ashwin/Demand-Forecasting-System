@@ -4,7 +4,7 @@
 
 ## Problem
 
-Store managers decide how much of each product family to order. Order too much and fresh food is wasted. Order too little and shelves are empty. We forecast daily sales for the next 16 days to support that decision.
+Store managers decide how much of each product family to order. Order too much and fresh food is wasted. Order too little and shelves are empty. We forecast daily sales for the next 30 and 60 days to support that decision.
 
 | | |
 |---|---|
@@ -12,7 +12,7 @@ Store managers decide how much of each product family to order. Order too much a
 | Decision | How much of each product family to order |
 | Scope | 54 stores × 33 product families, 1,782 series |
 | History | 1 January 2013 to 15 August 2017 |
-| Forecast | 16 to 31 August 2017 |
+| Forecast | From 16 August 2017: 30 days (to 14 September) and 60 days (to 14 October). Orders use the first 16 days |
 | Target variable | Daily `unit_sales` added up per store and family. Returns count as zero |
 
 ## Target
@@ -24,6 +24,8 @@ Lower the NWRMSLE by at least 10% compared with repeating last week. NWRMSLE is 
 | Last week | 0.6034 | |
 | Weekday mean | 0.5189 | 14.0% better |
 | LightGBM | 0.4797 | 20.5% better |
+
+These are the 16-day results. For 30 and 60 days the model is 18.5% and 17.5% better than last week.
 
 The target is met against last week. We chose last week because it is the simplest rule a store could follow without a model. That is our assumption and the client should confirm it. Against the weekday mean the gain is 7.6%, so the 10% target is not met there.
 
